@@ -1,7 +1,7 @@
 // GENERAL
 
 * {
-    font-family: "Inter", sans-serif !important;;
+    font-family: "Inter", sans-serif !important;
     font-optical-sizing: auto;
     font-weight: 500;
     font-style: normal;
@@ -351,8 +351,7 @@ footer {
     background-size: cover;
     background-image: url("../../public/profile.jpeg");
     background-repeat: no-repeat;
-    background-position-x: center;
-    background-position-y: bottom;
+    background-position: center;
 }
 
 .about-container {
@@ -391,6 +390,33 @@ p.section-title::after {
     height: 45%;
     background: rgba(255, 255, 255, 0.95);
     pointer-events: none;
+}
+
+// JAZZ IN THE PARK SECTION
+
+.jazz-in-the-park {
+    .right-part {
+        background-image: url('../../public/jazz-in-the-park-pages.jpg');
+    }
+}
+
+// GOOGLE BOOKS SECTION
+
+.google-books {
+    background-image: url('../../public/google-books-pages.jpg');
+}
+
+// PARKING PORTAL SECTION
+
+.parking-portal {
+    .left-part {
+        width: 60%;
+    }
+
+    .right-part {
+        width: 40%;
+        background-image: url('../../public/parking-portal-pages.jpg');
+    }
 }
 
 // THESIS SECTION
@@ -685,8 +711,6 @@ p.section-title::after {
     .about-profile {
         width: auto;
         height: 20rem;
-        background-position-x: center;
-        background-position-y: center;
     }
 
     .about-container {
