@@ -248,6 +248,10 @@ footer {
     z-index: 4;
 }
 
+.smaller-laptop {
+    top: 16%;
+}
+
 .webpage-scroll-laptop::-webkit-scrollbar {
     display: none;
 }
@@ -523,6 +527,12 @@ p.section-title::after {
 
     .about-container {
         padding: 3em;
+    }
+
+    .laptop-container {
+        .smaller-laptop {
+            top: 12%;
+        }
     }
 }
 
