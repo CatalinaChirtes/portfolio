@@ -248,10 +248,6 @@ footer {
     z-index: 4;
 }
 
-.smaller-laptop {
-    top: 16%;
-}
-
 .webpage-scroll-laptop::-webkit-scrollbar {
     display: none;
 }
@@ -504,6 +500,10 @@ p.section-title::after {
     .laptop-container {
         height: clamp(55svh, 69svh, 77svh);
     }
+
+    .smaller-laptop {
+        height: clamp(55svh, 58svh, 77svh);
+    }
 }
 
 @media screen and (max-width: 1200px) {
@@ -527,12 +527,6 @@ p.section-title::after {
 
     .about-container {
         padding: 3em;
-    }
-
-    .laptop-container {
-        .smaller-laptop {
-            top: 12%;
-        }
     }
 }
 
