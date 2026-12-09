@@ -1,0 +1,42 @@
+<div [class]="containerClasses()">
+  <img
+    class="pointer-events-none relative z-[5] block h-full w-full"
+    src="ui/laptop.png"
+    alt="Laptop frame"
+    loading="lazy"
+  />
+
+  <div
+    #scrollViewport
+    class="no-scrollbar absolute top-[12%] left-[12%] z-[4] h-[77.5%] overflow-y-scroll"
+    [class]="viewportWidthClass()"
+  >
+    @for (screen of screens(); track screen.src; let i = $index) {
+      <img
+        class="h-auto w-full transition-opacity duration-500 ease-in-out"
+        [class.block]="i === currentSlide()"
+        [class.opacity-100]="i === currentSlide()"
+        [class.hidden]="i !== currentSlide()"
+        [class.opacity-0]="i !== currentSlide()"
+        [src]="screen.src"
+        [alt]="screen.alt"
+        loading="lazy"
+      />
+    }
+  </div>
+
+  @if (hasCarousel()) {
+    <div
+      class="pointer-events-none absolute top-1/2 z-[6] flex w-full -translate-y-1/2 justify-end"
+    >
+      <button
+        type="button"
+        aria-label="Next screen"
+        class="pointer-events-auto cursor-pointer select-none border-0 bg-transparent pr-[0.7em] text-[24px] text-brand-muted transition-colors hover:text-black max-md:text-[15px]"
+        (click)="nextSlide()"
+      >
+        &#10230;
+      </button>
+    </div>
+  }
+</div>

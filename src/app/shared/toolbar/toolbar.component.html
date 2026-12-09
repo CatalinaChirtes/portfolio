@@ -1,26 +1,70 @@
-<mat-toolbar>
-  <p class="name">
-    <span>cătălina chirteș</span>
+<mat-toolbar class="!bg-transparent sticky top-0 !font-mono">
+  <p class="m-0 pl-[10em] text-[14px] font-medium font-mono max-md:pl-2">
+    <span class="max-md:hidden">cătălina chirteș</span>
+    <span class="hidden max-md:inline">cătălina</span>
   </p>
-  <span class="example-spacer"></span>
 
-  <a mat-button href="CV.pdf" target="_blank">resume</a>
+  <span class="flex-1"></span>
 
-  <a mat-button class="custom-button" (click)="scrollToSection('section1')">about</a>
-  <a mat-icon-button class="button-icon" (click)="scrollToSection('section1')">
-    <img src="about.svg" alt="About Icon"/>
+  <a mat-button class="toolbar-btn" href="CV.pdf" target="_blank" rel="noopener noreferrer">
+    resume
   </a>
 
-  <a mat-button class="custom-button" (click)="scrollToSection('section2')">work</a>
-  <a mat-icon-button class="button-icon" (click)="scrollToSection('section2')">
-    <img src="work.svg" alt="Work Icon"/>
+  <button
+    mat-button
+    type="button"
+    class="toolbar-btn max-md:!hidden"
+    (click)="onNavigate('about')"
+  >
+    about
+  </button>
+  <button
+    mat-icon-button
+    type="button"
+    aria-label="About section"
+    class="portfolio-icon-btn !hidden max-md:!inline-flex items-center justify-center"
+    (click)="onNavigate('about')"
+  >
+    <img src="icons/about.svg" alt="About" />
+  </button>
+
+  <button
+    mat-button
+    type="button"
+    class="toolbar-btn max-md:!hidden"
+    (click)="onNavigate('work')"
+  >
+    work
+  </button>
+  <button
+    mat-icon-button
+    type="button"
+    aria-label="Work section"
+    class="portfolio-icon-btn !hidden max-md:!inline-flex items-center justify-center"
+    (click)="onNavigate('work')"
+  >
+    <img src="icons/work.svg" alt="Work" />
+  </button>
+
+  <a
+    mat-icon-button
+    aria-label="LinkedIn"
+    class="portfolio-icon-btn !inline-flex items-center justify-center"
+    href="https://www.linkedin.com/in/catalina-adela-chirtes/"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    <img src="icons/linkedin.svg" alt="LinkedIn" />
   </a>
 
-  <a mat-icon-button href="https://www.linkedin.com/in/catalina-adela-chirtes/" target="_blank">
-    <img src="linkedin.svg" alt="LinkedIn"/>
-  </a>
-
-  <a mat-icon-button class="last" href="https://github.com/CatalinaChirtes" target="_blank">
-    <img src="github.svg" alt="Github"/>
+  <a
+    mat-icon-button
+    aria-label="GitHub"
+    class="portfolio-icon-btn !inline-flex items-center justify-center mr-[10em] max-md:mr-0"
+    href="https://github.com/CatalinaChirtes"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    <img src="icons/github.svg" alt="GitHub" />
   </a>
 </mat-toolbar>

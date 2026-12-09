@@ -1,268 +1,30 @@
-<div class="dot-container">
-    <ul class="dot-indicator">
-      <li class="dot" data-section="2"></li>
-      <li class="dot" data-section="3"></li>
-      <li class="dot" data-section="4"></li>
-      <li class="dot" data-section="5"></li>
-      <li class="dot" data-section="6"></li>
-      <li class="dot" data-section="7"></li>
-      <li class="dot" data-section="8"></li>
-      <li class="dot" data-section="9"></li>
-      <li class="dot" data-section="10"></li>
-      <li class="dot" data-section="11"></li>
-      <li class="dot" data-section="12"></li>
-    </ul>
-</div>
+<app-dot-indicator
+  [projects]="projects"
+  [activeIndex]="activeProjectIndex()"
+  [visible]="showDots()"
+  (selectProject)="scrollToProject($event)"
+/>
 
-<div class="component">
-    <section class="snap-section" id="section0">
-        <app-toolbar></app-toolbar>
-        <img id="loading-image" src="main-screen.jpg" alt="Main Screen" class="loading-image" loading="lazy" />
-        <video id="video" [muted]="'muted'" autoplay muted>
-            <source src="animation.mp4" type="video/mp4">
-        </video>
-    </section>
+<div
+  #scrollContainer
+  class="h-svh overflow-y-scroll snap-y snap-mandatory"
+  (scroll)="onScroll()"
+>
+  <div #heroEl>
+    <app-hero-section (navigate)="onNavigate($event)" />
+  </div>
 
-    <section class="about-section snap-section" id="section1">
-        <div class="about-me-container">
-            <div class="about-profile"></div>
-            <div class="about-container">
-                <p class="title">hi, i'm cătălina 🌸</p>
-                <div>
-                    <p class="section-title">about me</p>
-                    <div class="ideas-gap">
-                        <p class="small">💻 For the past four years I have been working as a <span style="color: #b7818d;">frontend developer</span> using <span style="color: #b7818d;">Angular</span>, but also tackled backend development with <span style="color: #b7818d;">Python</span>.</p>
-                        <p class="small">🎨 I love exploring my creativity, and so as a <span style="color: #b7818d;">UI/UX designer</span> I was able to bring to life my concepts with the help of tools such as <span style="color: #b7818d;">Adobe XD</span> and <span style="color: #b7818d;">Figma</span>.</p>
-                    </div>
-                </div>
-                <div>
-                    <p class="section-title">academic background</p>
-                    <p class="small">🎓 I recently obtained my <span style="color: #b7818d;">Bachelor of Computer Science</span> from the <span style="color: #b7818d;">West University of Timișoara</span>, and I am currently enrolled in the <span style="color: #b7818d;">Master's of Artificial Intelligence and Distributed Computing</span>, since I am eager to explore and learn how can we integrate AI more into our day to day lives, to advance the technology and simplify our daily tasks.</p>
-                </div>
-                <div>
-                    <p class="section-title">hobbies & life</p>
-                    <div class="ideas-gap">
-                        <p class="small">☕️ Aside from work, I enjoy reading, traveling, baking, drinking lots of tea & coffee, taking care of my plants, and watching classic movies & sitcoms.</p>
-                        <div class="pets-section">
-                            <div class="ideas-gap">
-                                <p class="small">🐾 Did I mention that I have two <span style="color: #b7818d;">cats</span>? Țiți and Miți.</p>
-                                <p class="small">🦜 Oh, and the latest addition to the family, Winnie the <span style="color: #b7818d;">cockatiel</span>.</p>
-                            </div>
-                            <img class="cats" src="cats.png" alt="Cats">
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
+  <div #aboutEl>
+    <app-about-section />
+  </div>
 
-    <section class="left-section jazz-in-the-park snap-section" id="section2">
-        <div class="row">
-            <div class="column left-part">
-                <div class="label">
-                    <p class="small-p euglena">Angular app</p>
-                </div>
-                <p class="title-p description-title">Jazz in the Park Competition</p>
-                <div class="laptop-container smaller-laptop">
-                    <img class="laptop-image" src="laptop.png" alt="Laptop" loading="lazy" />
-                    <div class="webpage-scroll-laptop">
-                        <img class="screen-laptop" src="jazz-in-the-park-home.jpg" alt="Jazz in the Park Competition Homepage" loading="lazy" />
-                    </div>
-                </div>
-                <p class="small-p description-text">Voting platform used live during the 2025 edition of the Jazz in the Park music competition.</p>
-                <div class="link-btn">
-                    <img src="arrow.svg" alt="Arrow" loading="lazy">
-                    <a mat-button class="link-dark" href="https://jazzinthepark.ro/en/competition/" target="_blank">LEARN MORE</a>
-                    <img style="transform: rotate(180deg);" src="arrow.svg" alt="Arrow">
-                </div>
-            </div>
-            <div class="column right-part"></div>
-        </div>
-    </section>
+  @for (project of projects; track project.id; let i = $index) {
+    <div #projectEl>
+      <app-project-section [project]="project" [index]="i" />
+    </div>
+  }
 
-    <section class="center-section google-books snap-section" id="section3">
-        <div class="label">
-            <p class="small-p euglena">Full Stack app</p>
-        </div>
-        <p class="title-p description description-title">Google Books Browser</p>
-        <div class="laptop-container center-laptop">
-            <img class="laptop-image" src="laptop.png" alt="Laptop" loading="lazy" />
-            <div class="webpage-scroll-laptop">
-                <img class="screen-laptop" src="google-books-home.jpg" alt="Google Books Browser Homepage" loading="lazy" />
-            </div>
-        </div>
-        <p class="small-p description description-text">A book search engine that gives users real-time updates.</p>
-        <div class="link-btn">
-            <img src="arrow.svg" alt="Arrow">
-            <a mat-button class="link-light" href="https://github.com/CatalinaChirtes/GoogleBooks" target="_blank">LEARN MORE</a>
-            <img style="transform: rotate(180deg);" src="arrow.svg" alt="Arrow">
-        </div>
-    </section>
+  <app-footer />
 
-    <section class="left-section parking-portal snap-section" id="section4">
-        <div class="row">
-            <div class="column left-part">
-                <div class="label">
-                    <p class="small-p euglena">Full Stack app</p>
-                </div>
-                <p class="title-p description-title">Parking Portal</p>
-                <div class="laptop-container">
-                    <img class="laptop-image" src="laptop.png" alt="Laptop" loading="lazy" />
-                    <div class="webpage-scroll-laptop">
-                        <img class="screen-laptop" src="parking-portal-home.jpg" alt="Parking Portal Homepage" loading="lazy" />
-                    </div>
-                </div>
-                <p class="small-p description-text">A car plate registration system for university parking.</p>
-            </div>
-            <div class="column right-part"></div>
-        </div>
-    </section>
-
-    <section class="center-section thesis snap-section" id="section5">
-        <div class="label">
-            <p class="small-p euglena">Angular app</p>
-        </div>
-        <p class="title-p description description-title">Clothing Classification with Machine Learning</p>
-        <div class="laptop-container center-laptop">
-            <img class="laptop-image" src="laptop.png" alt="Laptop" loading="lazy" />
-            <div class="webpage-scroll-laptop">
-                <img class="screen-laptop" src="thesis-home.jpg" alt="Thesis Homepage" loading="lazy" />
-            </div>
-        </div>
-        <p class="small-p description description-text">A comparative analysis of three proposed CNN-based algorithms at the clothing classification task.</p>
-        <div class="link-btn">
-            <img src="arrow.svg" alt="Arrow">
-            <a mat-button class="link-light" href="https://github.com/CatalinaChirtes/Machine-Learning-Algorithms-for-Clothing-Articles-Classfication" target="_blank">LEARN MORE</a>
-            <img style="transform: rotate(180deg);" src="arrow.svg" alt="Arrow">
-        </div>
-    </section>
-
-    <section class="left-section rent-a-bauhof snap-section" id="section6">
-        <div class="row">
-            <div class="column left-part">
-                <div class="label">
-                    <p class="small-p euglena">Adobe XD design</p>
-                </div>
-                <p class="title-p description-title">Rent-A-Bauhof</p>
-                <div class="laptop-container">
-                    <img class="laptop-image" src="laptop.png" alt="Laptop" loading="lazy" />
-                    <div class="webpage-scroll-laptop">
-                        <img class="screen-laptop" src="rent-home.jpg" alt="Rent-A-Bauhof Homepage" loading="lazy" />
-                    </div>
-                </div>
-                <p class="small-p description-text">A platform for borrowing and renting machinery with the people in your comunity.</p>
-            </div>
-            <div class="column right-part"></div>
-        </div>
-    </section>
-
-    <section class="center-section school snap-section" id="section7">
-        <div class="label">
-            <p class="small-p euglena">Adobe XD design</p>
-        </div>
-        <p class="title-p description description-title">Grundschule Elementary School</p>
-        <div class="laptop-container center-laptop">
-            <img class="laptop-image" src="laptop.png" alt="Laptop" loading="lazy" />
-            <div class="webpage-scroll-laptop">
-                <img class="screen-laptop" src="school-home.jpg" alt="Elementary School" loading="lazy" />
-            </div>
-        </div>
-        <p class="small-p description description-text">Homepage concept for an elementary school website.</p>
-    </section>
-
-    <section class="left-section cms snap-section" id="section8">
-        <div class="row">
-            <div class="column left-part">
-                <div class="label">
-                    <p class="small-p euglena">Adobe XD design</p>
-                </div>
-                <p class="title-p description-title">GemeindeCMS</p>
-                <img class="cms-home" src="cms-home.svg" alt="GemeindeCMS Home Page" loading="lazy">
-                <p class="small-p description-text">A mobile platform dedicated to news, alerts and events for the members of a comunity.</p>
-            </div>
-            <div class="column right-part"></div>
-        </div>
-    </section>
-
-    <section class="center-section town snap-section" id="section9">
-        <div class="label">
-            <p class="small-p euglena">Adobe XD design</p>
-        </div>
-        <p class="title-p description description-title">Townhall Websites</p>
-        <div class="laptop-container center-laptop">
-            <img class="laptop-image" src="laptop.png" alt="Laptop" loading="lazy" />
-            <div class="webpage-scroll-laptop">
-                <img class="screen-laptop townhalls active" src="town1-home.jpg" alt="Townhall 1" loading="lazy" />
-                <img class="screen-laptop townhalls" src="town2-home.jpg" alt="Townhall 2" loading="lazy" />
-            </div>
-            <div class="carousel-controls">
-                <span class="next-arrow">&#10230;</span>
-            </div>
-        </div>
-        <p class="small-p description description-text">Presentation websites with news and important information for townhalls.</p>
-    </section>
-
-    <section class="left-section wise snap-section" id="section10">
-        <div class="row">
-            <div class="column left-part">
-                <div class="label">
-                    <p class="small-p euglena">Adobe XD design</p>
-                </div>
-                <p class="title-p description-title">Wise Perform</p>
-                <div class="laptop-container smaller-laptop">
-                    <img class="laptop-image" src="laptop.png" alt="Laptop" loading="lazy" />
-                    <div class="webpage-scroll-laptop">
-                        <img class="screen-laptop" src="wise-home.jpg" alt="Wise Perform Homepage" loading="lazy" />
-                    </div>
-                </div>
-                <p class="small-p description-text">Web platform for creating and supervising custom surveys.</p>
-            </div>
-            <div class="column right-part"></div>
-        </div>
-    </section>
-
-    <section class="center-section brew-buddy snap-section" id="section11">
-        <div class="label">
-            <p class="small-p euglena">Angular Ionic app</p>
-        </div>
-        <p class="title-p description description-title">Brew Buddy</p>
-        <img class="brew-buddy-home" src="brew-home.svg" alt="Brew Buddy Home Page">
-        <p class="small-p description description-text">An intuitive mobile tea companion that allows users to manage their tea collection.</p>
-        <div class="link-btn">
-            <img src="arrow.svg" alt="Arrow" loading="lazy">
-            <a mat-button class="link-light" href="https://github.com/CatalinaChirtes/brew-buddy" target="_blank">LEARN MORE</a>
-            <img style="transform: rotate(180deg);" src="arrow.svg" alt="Arrow">
-        </div>
-    </section>
-
-    <section class="left-section solar snap-section" id="section12">
-        <div class="row">
-            <div class="column left-part">
-                <div class="label">
-                    <p class="small-p euglena">Figma design</p>
-                </div>
-                <p class="title-p description-title">Solar Solutions</p>
-                <div class="laptop-container smaller-laptop">
-                    <img class="laptop-image" src="laptop.png" alt="Laptop" loading="lazy" />
-                    <div class="webpage-scroll-laptop">
-                        <img class="screen-laptop" src="solar-home.jpg" alt="Solar Solutions Homepage" loading="lazy" />
-                    </div>
-                </div>
-                <p class="small-p description-text">Web platform for recommending and building solar panel solutions.</p>
-            </div>
-            <div class="column right-part"></div>
-        </div>
-    </section>
-
-    <footer class="snap-section">
-        <p>cătălina chirteș &#x2022; 2025</p>
-        <a mat-icon-button href="https://www.linkedin.com/in/catalina-adela-chirtes/" target="_blank">
-            <img class="icon" src="linkedin.svg" alt="LinkedIn"/>
-            </a>
-        <a mat-icon-button href="https://github.com/CatalinaChirtes" target="_blank">
-            <img class="icon" src="github.svg" alt="Github"/>
-        </a>
-    </footer>
-    
-    <router-outlet />
+  <router-outlet />
 </div>

@@ -1,6 +1,5 @@
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-
-import { ToolbarComponent } from './toolbar.component';
+import { NavTarget, ToolbarComponent } from './toolbar.component';
 
 describe('ToolbarComponent', () => {
   let component: ToolbarComponent;
@@ -8,9 +7,8 @@ describe('ToolbarComponent', () => {
 
   beforeEach(async () => {
     await TestBed.configureTestingModule({
-      imports: [ToolbarComponent]
-    })
-    .compileComponents();
+      imports: [ToolbarComponent],
+    }).compileComponents();
 
     fixture = TestBed.createComponent(ToolbarComponent);
     component = fixture.componentInstance;
@@ -19,5 +17,23 @@ describe('ToolbarComponent', () => {
 
   it('should create', () => {
     expect(component).toBeTruthy();
+  });
+
+  it('should emit navigation targets when about or work is triggered', () => {
+    const emitted: NavTarget[] = [];
+    component.navigate.subscribe((target) => emitted.push(target));
+
+    component.onNavigate('about');
+    component.onNavigate('work');
+
+    expect(emitted).toEqual(['about', 'work']);
+  });
+
+  it('should link to CV.pdf, LinkedIn, and GitHub', () => {
+    const el = fixture.nativeElement as HTMLElement;
+    const hrefs = Array.from(el.querySelectorAll('a')).map((a) => a.getAttribute('href'));
+    expect(hrefs).toContain('CV.pdf');
+    expect(hrefs).toContain('https://www.linkedin.com/in/catalina-adela-chirtes/');
+    expect(hrefs).toContain('https://github.com/CatalinaChirtes');
   });
 });

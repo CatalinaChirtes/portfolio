@@ -1,0 +1,22 @@
+@if (visible()) {
+  <nav
+    aria-label="Project navigation"
+    class="fixed top-1/2 left-[10px] z-[999] -translate-y-1/2"
+  >
+    <ul class="m-0 list-none p-0">
+      @for (project of projects(); track project.id; let i = $index) {
+        <li class="my-2 flex items-center justify-center">
+          <button
+            type="button"
+            [attr.aria-label]="'Go to ' + project.title"
+            [attr.aria-current]="i === activeIndex() ? 'true' : null"
+            class="h-2 w-2 cursor-pointer rounded-full border-0 p-0 transition-colors duration-300 ease-in-out"
+            [class.bg-brand-rose]="i === activeIndex()"
+            [class.bg-brand-muted]="i !== activeIndex()"
+            (click)="selectProject.emit(i)"
+          ></button>
+        </li>
+      }
+    </ul>
+  </nav>
+}

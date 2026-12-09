@@ -1,0 +1,15 @@
+<div class="flex items-center no-underline">
+  <img src="icons/arrow.svg" alt="" aria-hidden="true" loading="lazy" />
+  <a
+    mat-button
+    class="portfolio-link-btn"
+    [class.portfolio-link-btn--dark]="theme() === 'dark'"
+    [class.portfolio-link-btn--light]="theme() === 'light'"
+    [href]="url()"
+    target="_blank"
+    rel="noopener noreferrer"
+  >
+    {{ label() }}
+  </a>
+  <img class="rotate-180" src="icons/arrow.svg" alt="" aria-hidden="true" loading="lazy" />
+</div>

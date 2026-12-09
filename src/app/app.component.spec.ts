@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import { AppComponent } from './app.component';
+import { PROJECTS } from './data/projects.data';
 
 describe('AppComponent', () => {
   beforeEach(async () => {
@@ -10,20 +11,48 @@ describe('AppComponent', () => {
 
   it('should create the app', () => {
     const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    expect(app).toBeTruthy();
+    expect(fixture.componentInstance).toBeTruthy();
   });
 
   it(`should have the 'portfolio' title`, () => {
     const fixture = TestBed.createComponent(AppComponent);
-    const app = fixture.componentInstance;
-    expect(app.title).toEqual('portfolio');
+    expect(fixture.componentInstance.title).toEqual('portfolio');
   });
 
-  it('should render title', () => {
+  it('should render all projects from the registry', () => {
     const fixture = TestBed.createComponent(AppComponent);
     fixture.detectChanges();
     const compiled = fixture.nativeElement as HTMLElement;
-    expect(compiled.querySelector('h1')?.textContent).toContain('Hello, portfolio');
+    const projectSections = compiled.querySelectorAll('app-project-section');
+    expect(projectSections.length).toBe(PROJECTS.length);
+  });
+
+  it('should alternate split (dark) and center (light) project sections', () => {
+    const fixture = TestBed.createComponent(AppComponent);
+    fixture.detectChanges();
+    const compiled = fixture.nativeElement as HTMLElement;
+    const sections = compiled.querySelectorAll('app-project-section > section');
+
+    expect(sections[0].classList.contains('bg-black')).toBeTrue();
+    expect(sections[1].classList.contains('bg-black')).toBeFalse();
+    expect(sections[2].classList.contains('bg-black')).toBeTrue();
+  });
+
+  it('should render one navigation dot per project when dots are visible', () => {
+    const fixture = TestBed.createComponent(AppComponent);
+    fixture.detectChanges();
+    fixture.componentInstance.showDots.set(true);
+    fixture.detectChanges();
+    const compiled = fixture.nativeElement as HTMLElement;
+    const dots = compiled.querySelectorAll('app-dot-indicator button');
+    expect(dots.length).toBe(PROJECTS.length);
+  });
+
+  it('should render the current year in the footer', () => {
+    const fixture = TestBed.createComponent(AppComponent);
+    fixture.detectChanges();
+    const compiled = fixture.nativeElement as HTMLElement;
+    const footer = compiled.querySelector('footer');
+    expect(footer?.textContent).toContain(String(new Date().getFullYear()));
   });
 });

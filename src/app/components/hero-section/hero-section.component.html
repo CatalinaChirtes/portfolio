@@ -1,0 +1,18 @@
+<section id="hero" class="relative h-svh w-full snap-start overflow-hidden">
+  <app-toolbar class="relative z-[2] block w-full" (navigate)="navigate.emit($event)" />
+  <img
+    src="hero/main-screen.jpg"
+    alt="Main Screen"
+    class="absolute inset-0 z-0 h-full w-full object-cover"
+    loading="lazy"
+  />
+  <video
+    [muted]="true"
+    autoplay
+    muted
+    playsinline
+    class="absolute inset-0 z-[1] h-full w-full object-cover max-sm:hidden"
+  >
+    <source src="hero/animation.mp4" type="video/mp4" />
+  </video>
+</section>

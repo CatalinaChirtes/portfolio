@@ -1,105 +1,99 @@
-import { AfterViewInit, Component } from '@angular/core';
+import {
+  AfterViewInit,
+  Component,
+  ElementRef,
+  HostListener,
+  signal,
+  viewChild,
+  viewChildren,
+} from '@angular/core';
 import { RouterOutlet } from '@angular/router';
-import { ToolbarComponent } from "./shared/toolbar/toolbar.component";
-import { MatCardModule } from '@angular/material/card';
-import { MatIconModule } from '@angular/material/icon';
-import { MatButtonModule } from '@angular/material/button';
-import { MatGridList, MatGridTile } from '@angular/material/grid-list';
+import { AboutSectionComponent } from './components/about-section/about-section.component';
+import { DotIndicatorComponent } from './components/dot-indicator/dot-indicator.component';
+import { FooterComponent } from './components/footer/footer.component';
+import { HeroSectionComponent } from './components/hero-section/hero-section.component';
+import { ProjectSectionComponent } from './components/project-section/project-section.component';
+import { PROJECTS } from './data/projects.data';
+import { NavTarget } from './shared/toolbar/toolbar.component';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet, ToolbarComponent, MatCardModule, MatIconModule, MatButtonModule, MatGridList, MatGridTile],
+  imports: [
+    RouterOutlet,
+    DotIndicatorComponent,
+    HeroSectionComponent,
+    AboutSectionComponent,
+    ProjectSectionComponent,
+    FooterComponent,
+  ],
   templateUrl: './app.component.html',
-  styleUrl: './app.component.scss'
 })
 export class AppComponent implements AfterViewInit {
-  title = 'portfolio';
-  currentSlide: number = 0;
+  readonly title = 'portfolio';
+  readonly projects = PROJECTS;
+
+  readonly showDots = signal(false);
+  readonly activeProjectIndex = signal(0);
+
+  private readonly scrollContainer = viewChild<ElementRef<HTMLDivElement>>('scrollContainer');
+  private readonly heroEl = viewChild<ElementRef<HTMLElement>>('heroEl');
+  private readonly aboutEl = viewChild<ElementRef<HTMLElement>>('aboutEl');
+  private readonly projectEls = viewChildren<ElementRef<HTMLElement>>('projectEl');
 
   ngAfterViewInit(): void {
-    this.initializeScrollDots();
-    this.initCarousel();
-  
-    window.addEventListener('resize', () => {
-      this.initializeScrollDots();
-    });
-  
-    window.addEventListener('load', () => {
-      this.initializeScrollDots();
-    });
+    this.updateScrollState();
   }
-  
-  initializeScrollDots(): void {
-    const dots = document.querySelectorAll('.dot');
-    const sections = document.querySelectorAll('.snap-section');
-    const dotContainer = document.querySelector('.dot-container') as HTMLElement;
-    const componentContainer = document.querySelector('.component') as HTMLElement;
 
-    dotContainer.style.display = 'none';
+  @HostListener('window:resize')
+  onWindowResize(): void {
+    this.updateScrollState();
+  }
 
-    componentContainer.addEventListener('scroll', () => {
-      const scrollPosition = componentContainer.scrollTop;
-  
-      const firstSectionHeight = sections[0].getBoundingClientRect().height;
-      const aboutSectionHeight = sections[1].scrollHeight;
+  onScroll(): void {
+    this.updateScrollState();
+  }
 
-      const totalHeightBeforeDots = firstSectionHeight + aboutSectionHeight;
-  
-      if (scrollPosition >= totalHeightBeforeDots - 50) {
-        dotContainer.style.display = 'block';
-      } else {
-        dotContainer.style.display = 'none';
+  onNavigate(target: NavTarget): void {
+    if (target === 'about') {
+      this.aboutEl()?.nativeElement.scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
+
+    this.scrollToProject(0);
+  }
+
+  scrollToProject(index: number): void {
+    const projectEl = this.projectEls()[index]?.nativeElement;
+    if (!projectEl) return;
+
+    this.activeProjectIndex.set(index);
+    projectEl.scrollIntoView({ behavior: 'smooth' });
+  }
+
+  private updateScrollState(): void {
+    const container = this.scrollContainer()?.nativeElement;
+    const hero = this.heroEl()?.nativeElement;
+    const about = this.aboutEl()?.nativeElement;
+    if (!container || !hero || !about) return;
+
+    const scrollPosition = container.scrollTop;
+    const totalHeightBeforeProjects = hero.getBoundingClientRect().height + about.scrollHeight;
+    this.showDots.set(scrollPosition >= totalHeightBeforeProjects - 50);
+
+    const projectElements = this.projectEls();
+    for (let index = 0; index < projectElements.length; index++) {
+      const section = projectElements[index].nativeElement;
+      const sectionTop = section.offsetTop;
+      const sectionHeight = section.clientHeight;
+
+      if (
+        scrollPosition >= sectionTop - sectionHeight / 2 &&
+        scrollPosition < sectionTop + sectionHeight / 2
+      ) {
+        this.activeProjectIndex.set(index);
+        break;
       }
-
-      sections.forEach((section: Element, index: number) => {
-        if (index === 0 || index === 1) return;
-
-        const sectionTop = (section as HTMLElement).offsetTop;
-        const sectionHeight = (section as HTMLElement).clientHeight;
-
-        if (scrollPosition >= sectionTop - sectionHeight / 2 && scrollPosition < sectionTop + sectionHeight / 2) {
-          this.removeActiveClass(dots);
-          dots[index - 2].classList.add('active');
-        }
-      });
-    });
-
-    dots.forEach((dot: Element, index: number) => {
-      dot.addEventListener('click', () => {
-        this.removeActiveClass(dots);
-        dot.classList.add('active');
-        sections[index + 2].scrollIntoView({ behavior: 'smooth' });
-      });
-    });
-  }
-
-  removeActiveClass(dots: NodeListOf<Element>): void {
-    dots.forEach(dot => dot.classList.remove('active'));
-  }
-
-  initCarousel(): void {
-    const slides = document.querySelectorAll('.townhalls');
-    const nextArrow = document.querySelector('.next-arrow') as HTMLElement;
-  
-    if (!nextArrow || slides.length === 0) return;
-  
-    this.showSlide(this.currentSlide, slides);
-  
-    nextArrow.addEventListener('click', () => {
-      this.currentSlide = (this.currentSlide + 1) % slides.length;
-      this.showSlide(this.currentSlide, slides);
-    });
-  }
-  
-  showSlide(index: number, slides: NodeListOf<Element>): void {
-    slides.forEach((slide, i) => {
-      if (slide instanceof HTMLElement) {
-        slide.classList.remove('active');
-        if (i === index) {
-          slide.classList.add('active');
-        }
-      }
-    });
+    }
   }
 }

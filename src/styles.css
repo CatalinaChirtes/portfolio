@@ -1,0 +1,85 @@
+@import "tailwindcss";
+@source not "../docs";
+
+@theme {
+  --font-sans: "Inter", sans-serif;
+  --font-mono: "Roboto Mono", monospace;
+
+  --color-brand-rose: #b7818d;
+  --color-brand-muted: #8e8e8e;
+
+  --breakpoint-sm: 600px;
+  --breakpoint-md: 800px;
+  --breakpoint-lg: 1000px;
+  --breakpoint-xl: 1200px;
+}
+
+@layer base {
+  html,
+  body {
+    height: 100%;
+    margin: 0;
+    font-family: var(--font-sans);
+    font-optical-sizing: auto;
+    font-weight: 500;
+    font-style: normal;
+  }
+}
+
+.no-scrollbar {
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.mat-mdc-icon-button.portfolio-icon-btn {
+  border-radius: 0;
+  --mat-icon-button-state-layer-color: transparent;
+  --mat-icon-button-ripple-color: transparent;
+}
+
+.mat-mdc-button.portfolio-link-btn {
+  font-family: var(--font-sans) !important;
+  font-size: 12px !important;
+  font-weight: 600 !important;
+  letter-spacing: normal;
+  --mdc-text-button-label-text-color: #8e8e8e;
+  --mat-text-button-state-layer-color: transparent;
+  --mat-text-button-ripple-color: transparent;
+}
+
+.mat-mdc-button.portfolio-link-btn--dark:hover {
+  --mdc-text-button-label-text-color: #ffffff;
+  color: #ffffff;
+}
+
+.mat-mdc-button.portfolio-link-btn--light:hover {
+  --mdc-text-button-label-text-color: #000000;
+  color: #000000;
+}
+
+.mat-mdc-button.toolbar-btn {
+  font-family: var(--font-mono) !important;
+  font-weight: 500;
+  --mat-text-button-state-layer-color: transparent;
+  --mat-text-button-ripple-color: transparent;
+}
+
+.mat-mdc-button.toolbar-btn:hover {
+  font-weight: 700;
+}
+
+.euglena-badge {
+  background-image: url("../public/ui/euglena.png");
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+}
+
+@media screen and (max-width: 600px) {
+  .euglena-badge {
+    background-image: url("../public/ui/euglena-mobile.png");
+  }
+}

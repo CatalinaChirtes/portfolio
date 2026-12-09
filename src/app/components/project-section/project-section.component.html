@@ -1,0 +1,95 @@
+@if (effectiveLayout() === 'split') {
+  <section
+    [id]="'project-' + project().id"
+    class="relative h-svh w-full snap-start bg-black text-white"
+  >
+    <div class="relative flex h-full w-full overflow-hidden">
+      <div [class]="leftColumnClasses()">
+        <app-project-label [text]="project().label" />
+
+        <p class="m-0 pb-[1svh] text-center text-[22px] max-sm:pb-[5svh] max-sm:text-[17px]">
+          {{ project().title }}
+        </p>
+
+        @if (laptopMockup(); as laptop) {
+          <app-laptop-mockup
+            [screens]="laptop.screens"
+            variant="split"
+            [size]="laptop.size ?? 'default'"
+          />
+        }
+        @if (mobileMockup(); as mobile) {
+          <img
+            [class]="mobileImageClasses()"
+            [src]="mobile.src"
+            [alt]="mobile.alt"
+            loading="lazy"
+          />
+        }
+
+        <p
+          class="m-0 px-[5em] pt-[1svh] text-center text-[17px] font-normal max-sm:px-[2em] max-sm:pt-[5svh] max-sm:text-[14px]"
+        >
+          {{ project().description }}
+        </p>
+
+        @if (project().link; as link) {
+          <app-learn-more-link
+            [url]="link.url"
+            [label]="link.text ?? 'LEARN MORE'"
+            theme="dark"
+          />
+        }
+      </div>
+
+      <div
+        [class]="rightColumnClasses()"
+        [style.background-image]="'url(' + project().backgroundImage + ')'"
+      ></div>
+    </div>
+  </section>
+} @else {
+  <section
+    [id]="'project-' + project().id"
+    class="relative flex h-svh w-full snap-start flex-col items-center justify-center bg-cover bg-center"
+    [style.background-image]="'url(' + project().backgroundImage + ')'"
+  >
+    <app-project-label [text]="project().label" />
+
+    <p
+      class="m-0 w-[40%] pb-[1svh] text-center text-[22px] max-xl:w-1/2 max-lg:w-[60%] max-md:w-[70%] max-sm:w-[80%] max-sm:pb-[5svh] max-sm:text-[17px]"
+    >
+      {{ project().title }}
+    </p>
+
+    @if (laptopMockup(); as laptop) {
+      <app-laptop-mockup
+        [screens]="laptop.screens"
+        variant="center"
+        [size]="laptop.size ?? 'default'"
+      />
+    }
+    @if (mobileMockup(); as mobile) {
+      <img
+        [class]="mobileImageClasses()"
+        [src]="mobile.src"
+        [alt]="mobile.alt"
+        loading="lazy"
+      />
+    }
+
+    <p
+      class="m-0 w-[40%] px-[5em] pt-[1svh] text-center text-[17px] font-normal max-xl:w-1/2 max-lg:w-[60%] max-md:w-[70%] max-sm:w-[80%] max-sm:px-[2em] max-sm:pt-[5svh] max-sm:text-[14px]"
+    >
+      {{ project().description }}
+    </p>
+
+    @if (project().link; as link) {
+      <app-learn-more-link
+        [url]="link.url"
+        [label]="link.text ?? 'LEARN MORE'"
+        theme="light"
+      />
+    }
+  </section>
+}

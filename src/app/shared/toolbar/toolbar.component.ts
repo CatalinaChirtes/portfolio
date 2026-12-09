@@ -1,22 +1,19 @@
-import { Component } from '@angular/core';
-import {MatIconModule} from '@angular/material/icon';
-import {MatButtonModule} from '@angular/material/button';
-import {MatToolbarModule} from '@angular/material/toolbar';
-import { MatMenuModule } from '@angular/material/menu';
+import { Component, output } from '@angular/core';
+import { MatButtonModule } from '@angular/material/button';
+import { MatToolbarModule } from '@angular/material/toolbar';
+
+export type NavTarget = 'about' | 'work';
 
 @Component({
   selector: 'app-toolbar',
   standalone: true,
-  imports: [MatToolbarModule, MatButtonModule, MatIconModule, MatMenuModule],
+  imports: [MatToolbarModule, MatButtonModule],
   templateUrl: './toolbar.component.html',
-  styleUrl: './toolbar.component.scss'
 })
 export class ToolbarComponent {
-  scrollToSection(sectionId: string): void {
-    const section = document.getElementById(sectionId);
-    if (section) {
-      section.scrollIntoView({ behavior: 'smooth' });
-      window.history.pushState({}, '', '/portfolio');
-    }
+  readonly navigate = output<NavTarget>();
+
+  onNavigate(target: NavTarget): void {
+    this.navigate.emit(target);
   }
 }
