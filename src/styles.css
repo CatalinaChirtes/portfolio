@@ -72,3 +72,23 @@
     background-image: url("../public/ui/euglena-mobile.png");
   }
 }
+
+@keyframes caret-bounce {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+.group:hover .scroll-top-caret {
+  animation: caret-bounce 0.85s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .group:hover .scroll-top-caret {
+    animation: none;
+  }
+}

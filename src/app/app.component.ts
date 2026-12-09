@@ -2,6 +2,7 @@ import {
   Component,
   ElementRef,
   afterNextRender,
+  computed,
   signal,
   viewChild,
   viewChildren,
@@ -13,6 +14,7 @@ import { FooterComponent, FooterNavTarget } from './components/footer/footer.com
 import { HeroSectionComponent } from './components/hero-section/hero-section.component';
 import { ProjectSectionComponent } from './components/project-section/project-section.component';
 import { PROJECTS } from './data/projects.data';
+import { ScrollToTopComponent } from './shared/scroll-to-top/scroll-to-top.component';
 import { NavTarget, ToolbarComponent } from './shared/toolbar/toolbar.component';
 
 type AppNavTarget = FooterNavTarget | NavTarget;
@@ -22,6 +24,7 @@ type AppNavTarget = FooterNavTarget | NavTarget;
   imports: [
     RouterOutlet,
     ToolbarComponent,
+    ScrollToTopComponent,
     DotIndicatorComponent,
     HeroSectionComponent,
     AboutSectionComponent,
@@ -38,6 +41,8 @@ export class AppComponent {
   readonly projects = PROJECTS;
 
   readonly heroProgress = signal(0);
+  readonly scrollProgress = signal(0);
+  readonly showScrollTop = computed(() => this.scrollProgress() > 0.02);
   readonly showDots = signal(false);
   readonly activeProjectIndex = signal(0);
 
@@ -61,9 +66,13 @@ export class AppComponent {
     this.updateScrollState();
   }
 
+  scrollToTop(): void {
+    this.scrollContainer()?.nativeElement.scrollTo({ top: 0, behavior: 'smooth' });
+  }
+
   onNavigate(target: AppNavTarget): void {
     if (target === 'hero') {
-      this.heroEl()?.nativeElement.scrollIntoView({ behavior: 'smooth' });
+      this.scrollToTop();
       return;
     }
 
@@ -97,6 +106,9 @@ export class AppComponent {
     const scrollPosition = container.scrollTop;
     const viewportHeight = container.clientHeight || window.innerHeight || 1;
     this.heroProgress.set(Math.min(1, Math.max(0, scrollPosition / viewportHeight)));
+
+    const maxScroll = container.scrollHeight - container.clientHeight;
+    this.scrollProgress.set(maxScroll > 0 ? Math.min(1, Math.max(0, scrollPosition / maxScroll)) : 0);
 
     const totalHeightBeforeProjects = hero.getBoundingClientRect().height + about.scrollHeight;
 

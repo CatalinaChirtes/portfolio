@@ -32,3 +32,9 @@
 </div>
 
 <app-toolbar (navigate)="onNavigate($event)" />
+
+<app-scroll-to-top
+  [progress]="scrollProgress()"
+  [visible]="showScrollTop()"
+  (scrollToTop)="scrollToTop()"
+/>
