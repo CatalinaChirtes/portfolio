@@ -33,6 +33,7 @@ export class AppComponent {
   readonly title = 'portfolio';
   readonly projects = PROJECTS;
 
+  readonly heroProgress = signal(0);
   readonly showDots = signal(false);
   readonly activeProjectIndex = signal(0);
 
@@ -85,6 +86,9 @@ export class AppComponent {
     if (!container || !hero || !about) return;
 
     const scrollPosition = container.scrollTop;
+    const viewportHeight = container.clientHeight || window.innerHeight || 1;
+    this.heroProgress.set(Math.min(1, Math.max(0, scrollPosition / viewportHeight)));
+
     const totalHeightBeforeProjects = hero.getBoundingClientRect().height + about.scrollHeight;
 
     const footer = this.footerEl()?.nativeElement;

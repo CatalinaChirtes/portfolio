@@ -1,18 +1,48 @@
-<section id="hero" class="relative h-svh w-full snap-start overflow-hidden">
-  <app-toolbar class="relative z-[2] block w-full" (navigate)="navigate.emit($event)" />
-  <img
-    src="hero/main-screen.jpg"
-    alt="Main Screen"
-    class="absolute inset-0 z-0 h-full w-full object-cover"
-    loading="lazy"
-  />
-  <video
-    [muted]="true"
-    autoplay
-    muted
-    playsinline
-    class="absolute inset-0 z-[1] h-full w-full object-cover max-sm:hidden"
-  >
-    <source src="hero/animation.mp4" type="video/mp4" />
-  </video>
+<section id="hero" class="relative h-[200svh] w-full">
+  <!-- Two scroll-snap stops: top (intro cover) and 100svh (fully revealed hero video) -->
+  <div aria-hidden="true" class="pointer-events-none absolute top-0 left-0 h-svh w-full snap-start"></div>
+  <div aria-hidden="true" class="pointer-events-none absolute top-[100svh] left-0 h-svh w-full snap-start"></div>
+
+  <div class="sticky top-0 isolate h-svh w-full overflow-hidden bg-[#140F0B]">
+    <img
+      src="hero/main-screen.jpg"
+      alt="Main Screen"
+      class="absolute inset-0 z-0 h-full w-full object-cover object-[40%_60%]"
+      loading="lazy"
+    />
+
+    <video
+      [muted]="true"
+      autoplay
+      muted
+      loop
+      playsinline
+      class="absolute inset-0 z-[1] h-full w-full object-cover object-[40%_60%] max-sm:hidden"
+    >
+      <source src="hero/animation.mp4" type="video/mp4" />
+    </video>
+
+    <!-- Reference Version C knockout: #F3EADB with mix-blend-mode: screen and #000 Inter 800 text -->
+    <div
+      class="pointer-events-none absolute inset-0 z-[2] flex origin-[50%_46%] select-none flex-col items-center justify-center bg-[#F3EADB] mix-blend-screen will-change-[transform,opacity]"
+      [style.transform]="knockoutTransform()"
+      [style.opacity]="knockoutOpacity()"
+      [style.visibility]="isOverlayHidden() ? 'hidden' : 'visible'"
+    >
+      <span
+        class="font-sans font-extrabold leading-[0.8] tracking-[-0.075em] text-black"
+        style="font-size: clamp(64px, 22vw, 330px)"
+      >
+        cătălina
+      </span>
+      <span
+        class="font-sans font-extrabold leading-[0.8] tracking-[-0.075em] text-black"
+        style="font-size: clamp(64px, 22vw, 330px)"
+      >
+        chirtes
+      </span>
+    </div>
+
+    <app-toolbar class="relative z-[3] block w-full" (navigate)="navigate.emit($event)" />
+  </div>
 </section>

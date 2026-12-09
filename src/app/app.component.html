@@ -11,7 +11,10 @@
   (scroll)="onScroll()"
 >
   <div #heroEl>
-    <app-hero-section (navigate)="onNavigate($event)" />
+    <app-hero-section
+      [progress]="heroProgress()"
+      (navigate)="onNavigate($event)"
+    />
   </div>
 
   <div #aboutEl>
