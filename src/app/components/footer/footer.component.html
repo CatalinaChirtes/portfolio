@@ -1,23 +1,138 @@
-<footer class="relative snap-start bg-brand-rose p-[2em] text-center text-[12px] text-white">
-  <p class="m-0 font-mono">cătălina chirteș &#x2022; {{ currentYear }}</p>
-  <a
-    mat-icon-button
-    aria-label="LinkedIn"
-    class="portfolio-icon-btn !inline-flex items-center justify-center"
-    href="https://www.linkedin.com/in/catalina-adela-chirtes/"
-    target="_blank"
-    rel="noopener noreferrer"
+<footer
+  class="relative flex min-h-svh snap-start flex-col justify-between overflow-hidden border-t border-white/10 bg-[#111011] text-white"
+>
+  <img
+    src="icons/footer.svg"
+    alt=""
+    aria-hidden="true"
+    loading="lazy"
+    class="pointer-events-none absolute inset-0 z-0 h-full w-full select-none object-cover object-center opacity-75"
+  />
+  <div
+    aria-hidden="true"
+    class="pointer-events-none absolute inset-0 z-[1] bg-gradient-to-b from-[#111011]/85 via-[#111011]/25 to-transparent"
+  ></div>
+
+  <div
+    class="relative z-10 mx-auto w-full max-w-[1280px] px-16 pt-16 max-lg:px-10 max-md:px-8 max-sm:px-6 max-sm:pt-12"
   >
-    <img class="brightness-0 invert" src="icons/linkedin.svg" alt="LinkedIn" />
-  </a>
-  <a
-    mat-icon-button
-    aria-label="GitHub"
-    class="portfolio-icon-btn !inline-flex items-center justify-center"
-    href="https://github.com/CatalinaChirtes"
-    target="_blank"
-    rel="noopener noreferrer"
-  >
-    <img class="brightness-0 invert" src="icons/github.svg" alt="GitHub" />
-  </a>
+    <div class="flex justify-between gap-12 max-md:flex-col max-md:gap-10">
+      <div class="flex max-w-xs flex-col gap-5">
+        <p class="m-0 text-left font-mono text-[16px] font-medium text-white">
+          cătălina chirteș
+        </p>
+        <p class="m-0 text-left text-[14px] font-normal leading-relaxed text-white/65">
+          design &amp; build interfaces that feel warm, honest &amp; a little playful
+        </p>
+        <div class="-ml-2 flex items-center gap-1">
+          <a
+            mat-icon-button
+            aria-label="LinkedIn"
+            class="portfolio-icon-btn !inline-flex items-center justify-center opacity-75 transition-opacity hover:opacity-100"
+            href="https://www.linkedin.com/in/catalina-adela-chirtes/"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <img class="brightness-0 invert" src="icons/linkedin.svg" alt="LinkedIn" />
+          </a>
+          <a
+            mat-icon-button
+            aria-label="GitHub"
+            class="portfolio-icon-btn !inline-flex items-center justify-center opacity-75 transition-opacity hover:opacity-100"
+            href="https://github.com/CatalinaChirtes"
+            target="_blank"
+            rel="noopener noreferrer"
+          >
+            <img class="brightness-0 invert" src="icons/github.svg" alt="GitHub" />
+          </a>
+        </div>
+      </div>
+
+      <div class="flex gap-20 max-lg:gap-14 max-sm:gap-12">
+        <div class="flex flex-col gap-3">
+          <p class="m-0 mb-1 text-left font-mono text-[11px] uppercase tracking-[0.14em] text-white/40">
+            Explore
+          </p>
+          <button
+            type="button"
+            class="cursor-pointer border-0 bg-transparent p-0 text-left text-[14px] font-normal text-white/75 transition-colors hover:text-white"
+            (click)="onNavigate('hero')"
+          >
+            Home
+          </button>
+          <button
+            type="button"
+            class="cursor-pointer border-0 bg-transparent p-0 text-left text-[14px] font-normal text-white/75 transition-colors hover:text-white"
+            (click)="onNavigate('about')"
+          >
+            About
+          </button>
+          <button
+            type="button"
+            class="cursor-pointer border-0 bg-transparent p-0 text-left text-[14px] font-normal text-white/75 transition-colors hover:text-white"
+            (click)="onNavigate('work')"
+          >
+            Work
+          </button>
+          <a
+            href="CV.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-left text-[14px] font-normal text-white/75 no-underline transition-colors hover:text-white"
+          >
+            Resume
+          </a>
+        </div>
+
+        <div class="flex flex-col gap-3">
+          <p class="m-0 mb-1 text-left font-mono text-[11px] uppercase tracking-[0.14em] text-white/40">
+            Connect
+          </p>
+          <a
+            href="https://www.linkedin.com/in/catalina-adela-chirtes/"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-left text-[14px] font-normal text-white/75 no-underline transition-colors hover:text-white"
+          >
+            LinkedIn
+          </a>
+          <a
+            href="https://github.com/CatalinaChirtes"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-left text-[14px] font-normal text-white/75 no-underline transition-colors hover:text-white"
+          >
+            GitHub
+          </a>
+        </div>
+      </div>
+    </div>
+
+    <div
+      class="mt-14 flex items-center justify-between font-mono text-[12px] text-white/45 max-sm:mt-8 max-sm:flex-col max-sm:items-start max-sm:gap-1"
+    >
+      <p class="m-0 text-left">&copy; {{ currentYear }}</p>
+      <p class="m-0 text-left">Built with Angular &amp; Tailwind</p>
+    </div>
+  </div>
+
+  <div class="relative z-10 mt-auto w-full select-none">
+    <svg
+      [attr.viewBox]="wordmarkViewBox()"
+      preserveAspectRatio="xMidYMax meet"
+      class="block h-auto w-full text-white"
+    >
+      <text
+        #wordmarkText
+        x="0"
+        y="95"
+        fill="currentColor"
+        font-size="100"
+        font-weight="800"
+        class="font-sans font-extrabold tracking-[-0.04em]"
+      >
+        cătălina chirtes
+      </text>
+    </svg>
+  </div>
 </footer>

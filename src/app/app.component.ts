@@ -9,11 +9,10 @@ import {
 import { RouterOutlet } from '@angular/router';
 import { AboutSectionComponent } from './components/about-section/about-section.component';
 import { DotIndicatorComponent } from './components/dot-indicator/dot-indicator.component';
-import { FooterComponent } from './components/footer/footer.component';
+import { FooterComponent, FooterNavTarget } from './components/footer/footer.component';
 import { HeroSectionComponent } from './components/hero-section/hero-section.component';
 import { ProjectSectionComponent } from './components/project-section/project-section.component';
 import { PROJECTS } from './data/projects.data';
-import { NavTarget } from './shared/toolbar/toolbar.component';
 
 @Component({
   selector: 'app-root',
@@ -40,6 +39,7 @@ export class AppComponent {
   private readonly scrollContainer = viewChild<ElementRef<HTMLDivElement>>('scrollContainer');
   private readonly heroEl = viewChild<ElementRef<HTMLElement>>('heroEl');
   private readonly aboutEl = viewChild<ElementRef<HTMLElement>>('aboutEl');
+  private readonly footerEl = viewChild<ElementRef<HTMLElement>>('footerEl');
   private readonly projectEls = viewChildren<ElementRef<HTMLElement>>('projectEl');
 
   constructor() {
@@ -56,7 +56,12 @@ export class AppComponent {
     this.updateScrollState();
   }
 
-  onNavigate(target: NavTarget): void {
+  onNavigate(target: FooterNavTarget): void {
+    if (target === 'hero') {
+      this.heroEl()?.nativeElement.scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
+
     if (target === 'about') {
       this.aboutEl()?.nativeElement.scrollIntoView({ behavior: 'smooth' });
       return;
@@ -81,7 +86,14 @@ export class AppComponent {
 
     const scrollPosition = container.scrollTop;
     const totalHeightBeforeProjects = hero.getBoundingClientRect().height + about.scrollHeight;
-    this.showDots.set(scrollPosition >= totalHeightBeforeProjects - 50);
+
+    const footer = this.footerEl()?.nativeElement;
+    const isBeforeFooter =
+      !footer ||
+      footer.clientHeight === 0 ||
+      scrollPosition < footer.offsetTop - footer.clientHeight / 2;
+
+    this.showDots.set(scrollPosition >= totalHeightBeforeProjects - 50 && isBeforeFooter);
 
     const projectElements = this.projectEls();
     for (let index = 0; index < projectElements.length; index++) {

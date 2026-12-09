@@ -24,7 +24,9 @@
     </div>
   }
 
-  <app-footer />
+  <div #footerEl>
+    <app-footer (navigate)="onNavigate($event)" />
+  </div>
 
   <router-outlet />
 </div>
