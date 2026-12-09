@@ -1,70 +1,124 @@
-<mat-toolbar class="!bg-transparent sticky top-0 !font-mono">
-  <p class="m-0 pl-[10em] text-[14px] font-medium font-mono max-md:pl-2">
-    <span class="max-md:hidden">cătălina chirteș</span>
-    <span class="hidden max-md:inline">cătălina</span>
-  </p>
-
-  <span class="flex-1"></span>
-
-  <a mat-button class="toolbar-btn" href="CV.pdf" target="_blank" rel="noopener noreferrer">
-    resume
-  </a>
-
-  <button
-    mat-button
-    type="button"
-    class="toolbar-btn max-md:!hidden"
-    (click)="onNavigate('about')"
+<mat-toolbar class="sticky top-0 !bg-transparent !px-8 !font-mono max-md:!px-4">
+  <div
+    class="mx-auto grid w-full max-w-[1280px] grid-cols-[1fr_auto_1fr] items-center max-md:flex max-md:justify-between"
   >
-    about
-  </button>
-  <button
-    mat-icon-button
-    type="button"
-    aria-label="About section"
-    class="portfolio-icon-btn !hidden max-md:!inline-flex items-center justify-center"
-    (click)="onNavigate('about')"
-  >
-    <img src="icons/about.svg" alt="About" />
-  </button>
+    <p class="m-0 justify-self-start font-mono text-[13px] font-medium tracking-[0.04em]">
+      cătălina chirteș
+    </p>
 
-  <button
-    mat-button
-    type="button"
-    class="toolbar-btn max-md:!hidden"
-    (click)="onNavigate('work')"
-  >
-    work
-  </button>
-  <button
-    mat-icon-button
-    type="button"
-    aria-label="Work section"
-    class="portfolio-icon-btn !hidden max-md:!inline-flex items-center justify-center"
-    (click)="onNavigate('work')"
-  >
-    <img src="icons/work.svg" alt="Work" />
-  </button>
+    <div class="flex items-center gap-4 justify-self-center max-md:hidden">
+      <a mat-button class="toolbar-btn" href="CV.pdf" target="_blank" rel="noopener noreferrer">
+        resume
+      </a>
+      <button mat-button type="button" class="toolbar-btn" (click)="onNavigate('about')">
+        about
+      </button>
+      <button mat-button type="button" class="toolbar-btn" (click)="onNavigate('work')">
+        work
+      </button>
+    </div>
 
-  <a
-    mat-icon-button
-    aria-label="LinkedIn"
-    class="portfolio-icon-btn !inline-flex items-center justify-center"
-    href="https://www.linkedin.com/in/catalina-adela-chirtes/"
-    target="_blank"
-    rel="noopener noreferrer"
-  >
-    <img src="icons/linkedin.svg" alt="LinkedIn" />
-  </a>
+    <div class="justify-self-end">
+      <button
+        mat-button
+        type="button"
+        class="toolbar-btn max-md:!hidden"
+        (click)="onNavigate('contact')"
+      >
+        contact
+      </button>
 
-  <a
-    mat-icon-button
-    aria-label="GitHub"
-    class="portfolio-icon-btn !inline-flex items-center justify-center mr-[10em] max-md:mr-0"
-    href="https://github.com/CatalinaChirtes"
-    target="_blank"
-    rel="noopener noreferrer"
-  >
-    <img src="icons/github.svg" alt="GitHub" />
-  </a>
+      <button
+        mat-icon-button
+        type="button"
+        aria-label="Open navigation menu"
+        aria-controls="mobile-nav-menu"
+        [attr.aria-expanded]="menuOpen()"
+        class="portfolio-icon-btn !hidden max-md:!inline-flex items-center justify-center"
+        (click)="openMenu()"
+      >
+        <img src="icons/list.svg" alt="" aria-hidden="true" class="h-5 w-5" />
+      </button>
+    </div>
+  </div>
 </mat-toolbar>
+
+@if (menuOpen()) {
+  <div
+    id="mobile-nav-menu"
+    role="dialog"
+    aria-modal="true"
+    aria-label="Navigation menu"
+    class="fixed inset-0 z-[1000] isolate hidden overflow-hidden bg-[#111011] max-md:block"
+  >
+    <img
+      src="hero/main-screen.jpg"
+      alt=""
+      aria-hidden="true"
+      class="pointer-events-none absolute inset-0 z-0 h-full w-full object-cover object-[50%_72%] brightness-110 contrast-110"
+    />
+    <video
+      [muted]="true"
+      autoplay
+      muted
+      loop
+      playsinline
+      class="pointer-events-none absolute inset-0 z-[1] h-full w-full object-cover object-[50%_72%] brightness-110 contrast-110"
+    >
+      <source src="hero/animation.mp4" type="video/mp4" />
+    </video>
+
+    <!-- Dark translucent multiply layer: background subtly reveals the video, white Inter 800 text punches straight through -->
+    <nav
+      aria-label="Mobile navigation"
+      class="relative z-[2] flex h-full w-full flex-col items-center justify-center gap-3 bg-[#262225] mix-blend-multiply"
+    >
+      <a
+        href="CV.pdf"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="font-sans text-[clamp(2.75rem,12vw,4.5rem)] font-extrabold leading-[1.08] tracking-[-0.05em] text-white no-underline transition-transform duration-200 hover:scale-105"
+        (click)="closeMenu()"
+      >
+        resume
+      </a>
+      <button
+        type="button"
+        class="cursor-pointer border-0 bg-transparent p-0 font-sans text-[clamp(2.75rem,12vw,4.5rem)] font-extrabold leading-[1.08] tracking-[-0.05em] text-white transition-transform duration-200 hover:scale-105"
+        (click)="onMobileNavigate('about')"
+      >
+        about
+      </button>
+      <button
+        type="button"
+        class="cursor-pointer border-0 bg-transparent p-0 font-sans text-[clamp(2.75rem,12vw,4.5rem)] font-extrabold leading-[1.08] tracking-[-0.05em] text-white transition-transform duration-200 hover:scale-105"
+        (click)="onMobileNavigate('work')"
+      >
+        work
+      </button>
+      <button
+        type="button"
+        class="cursor-pointer border-0 bg-transparent p-0 font-sans text-[clamp(2.75rem,12vw,4.5rem)] font-extrabold leading-[1.08] tracking-[-0.05em] text-white transition-transform duration-200 hover:scale-105"
+        (click)="onMobileNavigate('contact')"
+      >
+        contact
+      </button>
+    </nav>
+
+    <div class="pointer-events-none absolute inset-x-0 top-0 z-[3]">
+      <mat-toolbar class="!bg-transparent !px-8 !font-mono max-md:!px-4">
+        <div class="mx-auto flex w-full max-w-[1280px] items-center justify-end">
+          <button
+            mat-icon-button
+            type="button"
+            aria-label="Close navigation menu"
+            class="portfolio-icon-btn pointer-events-auto inline-flex items-center justify-center opacity-85 transition-opacity hover:opacity-100"
+            (click)="closeMenu()"
+          >
+            <img src="icons/x.svg" alt="" aria-hidden="true" class="h-5 w-5 brightness-0 invert" />
+          </button>
+        </div>
+      </mat-toolbar>
+    </div>
+  </div>
+}

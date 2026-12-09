@@ -13,6 +13,9 @@ import { FooterComponent, FooterNavTarget } from './components/footer/footer.com
 import { HeroSectionComponent } from './components/hero-section/hero-section.component';
 import { ProjectSectionComponent } from './components/project-section/project-section.component';
 import { PROJECTS } from './data/projects.data';
+import { NavTarget } from './shared/toolbar/toolbar.component';
+
+type AppNavTarget = FooterNavTarget | NavTarget;
 
 @Component({
   selector: 'app-root',
@@ -57,7 +60,7 @@ export class AppComponent {
     this.updateScrollState();
   }
 
-  onNavigate(target: FooterNavTarget): void {
+  onNavigate(target: AppNavTarget): void {
     if (target === 'hero') {
       this.heroEl()?.nativeElement.scrollIntoView({ behavior: 'smooth' });
       return;
@@ -65,6 +68,11 @@ export class AppComponent {
 
     if (target === 'about') {
       this.aboutEl()?.nativeElement.scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
+
+    if (target === 'contact') {
+      this.footerEl()?.nativeElement.scrollIntoView({ behavior: 'smooth' });
       return;
     }
 
