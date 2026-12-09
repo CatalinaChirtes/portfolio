@@ -3,7 +3,6 @@ import { MatButtonModule } from '@angular/material/button';
 
 @Component({
   selector: 'app-learn-more-link',
-  standalone: true,
   imports: [MatButtonModule],
   templateUrl: './learn-more-link.component.html',
 })

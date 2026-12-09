@@ -3,7 +3,6 @@ import { Project } from '../../models/project.model';
 
 @Component({
   selector: 'app-dot-indicator',
-  standalone: true,
   templateUrl: './dot-indicator.component.html',
 })
 export class DotIndicatorComponent {

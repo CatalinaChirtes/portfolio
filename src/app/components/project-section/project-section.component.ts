@@ -6,7 +6,6 @@ import { ProjectLabelComponent } from '../../shared/project-label/project-label.
 
 @Component({
   selector: 'app-project-section',
-  standalone: true,
   imports: [ProjectLabelComponent, LaptopMockupComponent, LearnMoreLinkComponent],
   templateUrl: './project-section.component.html',
   host: { class: 'block' },

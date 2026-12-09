@@ -1,8 +1,7 @@
 import {
-  AfterViewInit,
   Component,
   ElementRef,
-  HostListener,
+  afterNextRender,
   signal,
   viewChild,
   viewChildren,
@@ -18,7 +17,6 @@ import { NavTarget } from './shared/toolbar/toolbar.component';
 
 @Component({
   selector: 'app-root',
-  standalone: true,
   imports: [
     RouterOutlet,
     DotIndicatorComponent,
@@ -28,8 +26,11 @@ import { NavTarget } from './shared/toolbar/toolbar.component';
     FooterComponent,
   ],
   templateUrl: './app.component.html',
+  host: {
+    '(window:resize)': 'onWindowResize()',
+  },
 })
-export class AppComponent implements AfterViewInit {
+export class AppComponent {
   readonly title = 'portfolio';
   readonly projects = PROJECTS;
 
@@ -41,11 +42,12 @@ export class AppComponent implements AfterViewInit {
   private readonly aboutEl = viewChild<ElementRef<HTMLElement>>('aboutEl');
   private readonly projectEls = viewChildren<ElementRef<HTMLElement>>('projectEl');
 
-  ngAfterViewInit(): void {
-    this.updateScrollState();
+  constructor() {
+    afterNextRender({
+      read: () => this.updateScrollState(),
+    });
   }
 
-  @HostListener('window:resize')
   onWindowResize(): void {
     this.updateScrollState();
   }

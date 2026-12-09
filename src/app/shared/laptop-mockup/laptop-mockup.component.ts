@@ -1,9 +1,8 @@
-import { Component, ElementRef, computed, input, signal, viewChild } from '@angular/core';
+import { Component, ElementRef, computed, input, linkedSignal, viewChild } from '@angular/core';
 import { LaptopScreen } from '../../models/project.model';
 
 @Component({
   selector: 'app-laptop-mockup',
-  standalone: true,
   templateUrl: './laptop-mockup.component.html',
   host: { class: 'block w-full' },
 })
@@ -12,7 +11,11 @@ export class LaptopMockupComponent {
   readonly variant = input<'split' | 'center'>('split');
   readonly size = input<'default' | 'compact'>('default');
 
-  readonly currentSlide = signal(0);
+  readonly currentSlide = linkedSignal({
+    source: this.screens,
+    computation: () => 0,
+  });
+
   readonly hasCarousel = computed(() => this.screens().length > 1);
 
   readonly containerClasses = computed(() => {

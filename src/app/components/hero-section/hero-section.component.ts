@@ -3,7 +3,6 @@ import { NavTarget, ToolbarComponent } from '../../shared/toolbar/toolbar.compon
 
 @Component({
   selector: 'app-hero-section',
-  standalone: true,
   imports: [ToolbarComponent],
   templateUrl: './hero-section.component.html',
   host: { class: 'block' },

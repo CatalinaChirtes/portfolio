@@ -46,26 +46,26 @@
   font-size: 12px !important;
   font-weight: 600 !important;
   letter-spacing: normal;
-  --mdc-text-button-label-text-color: #8e8e8e;
-  --mat-text-button-state-layer-color: transparent;
-  --mat-text-button-ripple-color: transparent;
+  --mat-button-text-label-text-color: #8e8e8e;
+  --mat-button-text-state-layer-color: transparent;
+  --mat-button-text-ripple-color: transparent;
 }
 
 .mat-mdc-button.portfolio-link-btn--dark:hover {
-  --mdc-text-button-label-text-color: #ffffff;
+  --mat-button-text-label-text-color: #ffffff;
   color: #ffffff;
 }
 
 .mat-mdc-button.portfolio-link-btn--light:hover {
-  --mdc-text-button-label-text-color: #000000;
+  --mat-button-text-label-text-color: #000000;
   color: #000000;
 }
 
 .mat-mdc-button.toolbar-btn {
   font-family: var(--font-mono) !important;
   font-weight: 500;
-  --mat-text-button-state-layer-color: transparent;
-  --mat-text-button-ripple-color: transparent;
+  --mat-button-text-state-layer-color: transparent;
+  --mat-button-text-ripple-color: transparent;
 }
 
 .mat-mdc-button.toolbar-btn:hover {

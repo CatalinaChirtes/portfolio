@@ -6,7 +6,6 @@ export type NavTarget = 'about' | 'work';
 
 @Component({
   selector: 'app-toolbar',
-  standalone: true,
   imports: [MatToolbarModule, MatButtonModule],
   templateUrl: './toolbar.component.html',
 })
