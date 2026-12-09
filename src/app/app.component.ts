@@ -13,7 +13,7 @@ import { FooterComponent, FooterNavTarget } from './components/footer/footer.com
 import { HeroSectionComponent } from './components/hero-section/hero-section.component';
 import { ProjectSectionComponent } from './components/project-section/project-section.component';
 import { PROJECTS } from './data/projects.data';
-import { NavTarget } from './shared/toolbar/toolbar.component';
+import { NavTarget, ToolbarComponent } from './shared/toolbar/toolbar.component';
 
 type AppNavTarget = FooterNavTarget | NavTarget;
 
@@ -21,6 +21,7 @@ type AppNavTarget = FooterNavTarget | NavTarget;
   selector: 'app-root',
   imports: [
     RouterOutlet,
+    ToolbarComponent,
     DotIndicatorComponent,
     HeroSectionComponent,
     AboutSectionComponent,

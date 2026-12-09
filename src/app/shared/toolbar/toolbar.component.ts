@@ -1,12 +1,11 @@
 import { Component, output, signal } from '@angular/core';
-import { MatButtonModule } from '@angular/material/button';
 import { MatToolbarModule } from '@angular/material/toolbar';
 
-export type NavTarget = 'about' | 'work' | 'contact';
+export type NavTarget = 'hero' | 'about' | 'work' | 'contact';
 
 @Component({
   selector: 'app-toolbar',
-  imports: [MatToolbarModule, MatButtonModule],
+  imports: [MatToolbarModule],
   templateUrl: './toolbar.component.html',
   host: {
     '(window:keydown.escape)': 'closeMenu()',

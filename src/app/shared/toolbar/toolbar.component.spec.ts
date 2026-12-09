@@ -21,10 +21,14 @@ describe('ToolbarComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should render name, resume link, about, work, and contact without social icons', () => {
+  it('should render fixed adaptive-contrast bar with name, resume, about, work, and contact', () => {
     const el = fixture.nativeElement as HTMLElement;
+    const bar = el.querySelector('.fixed.mix-blend-difference');
     const hrefs = Array.from(el.querySelectorAll('a')).map((a) => a.getAttribute('href'));
+    const listIcon = el.querySelector('img[src="icons/list.svg"]');
 
+    expect(bar).toBeTruthy();
+    expect(listIcon?.classList.contains('invert')).toBe(true);
     expect(el.textContent).toContain('cătălina chirteș');
     expect(el.textContent).toContain('resume');
     expect(el.textContent).toContain('about');
@@ -35,15 +39,16 @@ describe('ToolbarComponent', () => {
     expect(hrefs).not.toContain('https://github.com/CatalinaChirtes');
   });
 
-  it('should emit navigation targets for about, work, and contact', () => {
+  it('should emit navigation targets for hero, about, work, and contact', () => {
     const emitted: NavTarget[] = [];
     component.navigate.subscribe((target) => emitted.push(target));
 
+    component.onNavigate('hero');
     component.onNavigate('about');
     component.onNavigate('work');
     component.onNavigate('contact');
 
-    expect(emitted).toEqual(['about', 'work', 'contact']);
+    expect(emitted).toEqual(['hero', 'about', 'work', 'contact']);
   });
 
   it('should open the dark knockout mobile menu, navigate, and close it', async () => {

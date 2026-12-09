@@ -1,47 +1,69 @@
-<mat-toolbar class="sticky top-0 !bg-transparent !px-8 !font-mono max-md:!px-4">
-  <div
-    class="mx-auto grid w-full max-w-[1280px] grid-cols-[1fr_auto_1fr] items-center max-md:flex max-md:justify-between"
-  >
-    <p class="m-0 justify-self-start font-mono text-[13px] font-medium tracking-[0.04em]">
-      cătălina chirteș
-    </p>
-
-    <div class="flex items-center gap-4 justify-self-center max-md:hidden">
-      <a mat-button class="toolbar-btn" href="CV.pdf" target="_blank" rel="noopener noreferrer">
-        resume
-      </a>
-      <button mat-button type="button" class="toolbar-btn" (click)="onNavigate('about')">
-        about
-      </button>
-      <button mat-button type="button" class="toolbar-btn" (click)="onNavigate('work')">
-        work
-      </button>
-    </div>
-
-    <div class="justify-self-end">
+<div class="pointer-events-none fixed inset-x-0 top-0 z-[50] text-white mix-blend-difference">
+  <mat-toolbar class="!bg-transparent !px-8 !font-mono !text-white max-md:!px-4">
+    <div
+      class="mx-auto grid w-full max-w-[1280px] grid-cols-[1fr_auto_1fr] items-center max-md:flex max-md:justify-between"
+    >
       <button
-        mat-button
         type="button"
-        class="toolbar-btn max-md:!hidden"
-        (click)="onNavigate('contact')"
+        class="pointer-events-auto m-0 cursor-pointer justify-self-start border-0 bg-transparent p-0 font-mono text-[13px] font-medium tracking-[0.04em] text-white transition-opacity hover:opacity-75"
+        (click)="onNavigate('hero')"
       >
-        contact
+        cătălina chirteș
       </button>
 
-      <button
-        mat-icon-button
-        type="button"
-        aria-label="Open navigation menu"
-        aria-controls="mobile-nav-menu"
-        [attr.aria-expanded]="menuOpen()"
-        class="portfolio-icon-btn !hidden max-md:!inline-flex items-center justify-center"
-        (click)="openMenu()"
-      >
-        <img src="icons/list.svg" alt="" aria-hidden="true" class="h-5 w-5" />
-      </button>
+      <div class="pointer-events-auto flex items-center gap-7 justify-self-center max-md:hidden">
+        <a
+          href="CV.pdf"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="font-mono text-[13px] font-medium tracking-[0.04em] text-white no-underline hover:font-bold"
+        >
+          resume
+        </a>
+        <button
+          type="button"
+          class="cursor-pointer border-0 bg-transparent p-0 font-mono text-[13px] font-medium tracking-[0.04em] text-white hover:font-bold"
+          (click)="onNavigate('about')"
+        >
+          about
+        </button>
+        <button
+          type="button"
+          class="cursor-pointer border-0 bg-transparent p-0 font-mono text-[13px] font-medium tracking-[0.04em] text-white hover:font-bold"
+          (click)="onNavigate('work')"
+        >
+          work
+        </button>
+      </div>
+
+      <div class="pointer-events-auto justify-self-end">
+        <button
+          type="button"
+          class="cursor-pointer border-0 bg-transparent p-0 font-mono text-[13px] font-medium tracking-[0.04em] text-white hover:font-bold max-md:hidden"
+          (click)="onNavigate('contact')"
+        >
+          contact
+        </button>
+
+        <button
+          type="button"
+          aria-label="Open navigation menu"
+          aria-controls="mobile-nav-menu"
+          [attr.aria-expanded]="menuOpen()"
+          class="hidden h-10 w-10 cursor-pointer items-center justify-center border-0 bg-transparent p-0 max-md:inline-flex"
+          (click)="openMenu()"
+        >
+          <img
+            src="icons/list.svg"
+            alt=""
+            aria-hidden="true"
+            class="h-5 w-5 brightness-0 invert"
+          />
+        </button>
+      </div>
     </div>
-  </div>
-</mat-toolbar>
+  </mat-toolbar>
+</div>
 
 @if (menuOpen()) {
   <div
@@ -109,10 +131,9 @@
       <mat-toolbar class="!bg-transparent !px-8 !font-mono max-md:!px-4">
         <div class="mx-auto flex w-full max-w-[1280px] items-center justify-end">
           <button
-            mat-icon-button
             type="button"
             aria-label="Close navigation menu"
-            class="portfolio-icon-btn pointer-events-auto inline-flex items-center justify-center opacity-85 transition-opacity hover:opacity-100"
+            class="pointer-events-auto inline-flex h-10 w-10 cursor-pointer items-center justify-center border-0 bg-transparent p-0 opacity-85 transition-opacity hover:opacity-100"
             (click)="closeMenu()"
           >
             <img src="icons/x.svg" alt="" aria-hidden="true" class="h-5 w-5 brightness-0 invert" />

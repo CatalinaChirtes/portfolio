@@ -1,17 +1,13 @@
-import { Component, computed, input, output } from '@angular/core';
-import { NavTarget, ToolbarComponent } from '../../shared/toolbar/toolbar.component';
+import { Component, computed, input } from '@angular/core';
 
 @Component({
   selector: 'app-hero-section',
-  imports: [ToolbarComponent],
   templateUrl: './hero-section.component.html',
   host: { class: 'block' },
 })
 export class HeroSectionComponent {
   /** Normalized scroll progress through the hero intro (0 = intro cover, 1 = full video revealed). */
   readonly progress = input<number>(0);
-
-  readonly navigate = output<NavTarget>();
 
   private readonly prefersReducedMotion =
     typeof window !== 'undefined' &&

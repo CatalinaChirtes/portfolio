@@ -61,17 +61,6 @@
   color: #000000;
 }
 
-.mat-mdc-button.toolbar-btn {
-  font-family: var(--font-mono) !important;
-  font-weight: 500;
-  --mat-button-text-state-layer-color: transparent;
-  --mat-button-text-ripple-color: transparent;
-}
-
-.mat-mdc-button.toolbar-btn:hover {
-  font-weight: 700;
-}
-
 .euglena-badge {
   background-image: url("../public/ui/euglena.png");
   background-size: 100% 100%;
