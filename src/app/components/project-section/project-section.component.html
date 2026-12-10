@@ -26,6 +26,20 @@
             loading="lazy"
           />
         }
+        @if (responsiveImageMockup(); as responsive) {
+          <img
+            [src]="responsive.desktopSrc"
+            [alt]="responsive.alt"
+            loading="lazy"
+            class="my-[3.5svh] max-h-[62svh] w-auto max-w-[90%] object-contain max-md:hidden"
+          />
+          <img
+            [src]="responsive.mobileSrc"
+            [alt]="responsive.alt"
+            loading="lazy"
+            class="my-6 hidden h-auto w-full max-w-[440px] px-4 max-md:block"
+          />
+        }
 
         <p
           class="m-0 px-[5em] pt-[1svh] text-center text-[17px] font-normal max-sm:px-[2em] max-sm:pt-[5svh] max-sm:text-[14px]"
@@ -33,26 +47,30 @@
           {{ project().description }}
         </p>
 
-        @if (project().link; as link) {
-          <app-learn-more-link
-            [url]="link.url"
-            [label]="link.text ?? 'LEARN MORE'"
-            theme="dark"
-          />
+        @if (project().storeLinks; as storeLinks) {
+          <app-store-links [links]="storeLinks" />
+        } @else {
+          @if (project().link; as link) {
+            <app-learn-more-link
+              [url]="link.url"
+              [label]="link.text ?? 'LEARN MORE'"
+              theme="dark"
+            />
+          }
         }
       </div>
 
       <div
         [class]="rightColumnClasses()"
-        [style.background-image]="'url(' + project().backgroundImage + ')'"
+        [style.background-image]="backgroundImageStyle()"
       ></div>
     </div>
   </section>
 } @else {
   <section
     [id]="'project-' + project().id"
-    class="relative flex h-svh w-full snap-start flex-col items-center justify-center bg-cover bg-center"
-    [style.background-image]="'url(' + project().backgroundImage + ')'"
+    [class]="centerSectionClasses()"
+    [style.background-image]="backgroundImageStyle()"
   >
     <app-project-label [text]="project().label" />
 
@@ -77,6 +95,20 @@
         loading="lazy"
       />
     }
+    @if (responsiveImageMockup(); as responsive) {
+      <img
+        [src]="responsive.desktopSrc"
+        [alt]="responsive.alt"
+        loading="lazy"
+        class="my-[3.5svh] max-h-[62svh] w-auto max-w-[90%] object-contain max-md:hidden"
+      />
+      <img
+        [src]="responsive.mobileSrc"
+        [alt]="responsive.alt"
+        loading="lazy"
+        class="my-6 hidden h-auto w-full max-w-[440px] px-4 max-md:block"
+      />
+    }
 
     <p
       class="m-0 w-[40%] px-[5em] pt-[1svh] text-center text-[17px] font-normal max-xl:w-1/2 max-lg:w-[60%] max-md:w-[70%] max-sm:w-[80%] max-sm:px-[2em] max-sm:pt-[5svh] max-sm:text-[14px]"
@@ -84,12 +116,16 @@
       {{ project().description }}
     </p>
 
-    @if (project().link; as link) {
-      <app-learn-more-link
-        [url]="link.url"
-        [label]="link.text ?? 'LEARN MORE'"
-        theme="light"
-      />
+    @if (project().storeLinks; as storeLinks) {
+      <app-store-links [links]="storeLinks" />
+    } @else {
+      @if (project().link; as link) {
+        <app-learn-more-link
+          [url]="link.url"
+          [label]="link.text ?? 'LEARN MORE'"
+          theme="light"
+        />
+      }
     }
   </section>
 }

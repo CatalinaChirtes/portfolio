@@ -21,23 +21,32 @@ describe('AppComponent', () => {
     expect(fixture.componentInstance.title).toEqual('portfolio');
   });
 
-  it('should render all projects from the registry', async () => {
+  it('should render all projects from the registry with The Inner first', async () => {
     const fixture = TestBed.createComponent(AppComponent);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
     const projectSections = compiled.querySelectorAll('app-project-section');
+
     expect(projectSections.length).toBe(PROJECTS.length);
+    expect(projectSections[0].textContent).toContain('The Inner: Mapping Inside');
+    expect(projectSections[0].textContent).toContain(
+      'Mindfulness app made in Romania that starts from how you feel'
+    );
+    expect(projectSections[0].querySelector('a[aria-label="Get it on Google Play"]')).toBeTruthy();
+    expect(
+      projectSections[0].querySelector('a[aria-label="Download on the App Store"]')
+    ).toBeTruthy();
   });
 
-  it('should alternate split (dark) and center (light) project sections', async () => {
+  it('should alternate center (light) and split (dark) project sections', async () => {
     const fixture = TestBed.createComponent(AppComponent);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
     const sections = compiled.querySelectorAll('app-project-section > section');
 
-    expect(sections[0].classList.contains('bg-black')).toBe(true);
-    expect(sections[1].classList.contains('bg-black')).toBe(false);
-    expect(sections[2].classList.contains('bg-black')).toBe(true);
+    expect(sections[0].classList.contains('bg-black')).toBe(false);
+    expect(sections[1].classList.contains('bg-black')).toBe(true);
+    expect(sections[2].classList.contains('bg-black')).toBe(false);
   });
 
   it('should render one navigation dot per project when dots are visible', async () => {

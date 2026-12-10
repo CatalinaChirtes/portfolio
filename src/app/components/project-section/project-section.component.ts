@@ -1,12 +1,24 @@
 import { Component, computed, input } from '@angular/core';
-import { LaptopMockup, MobileMockup, Project, ProjectLayout } from '../../models/project.model';
+import {
+  LaptopMockup,
+  MobileMockup,
+  Project,
+  ProjectLayout,
+  ResponsiveImageMockup,
+} from '../../models/project.model';
 import { LaptopMockupComponent } from '../../shared/laptop-mockup/laptop-mockup.component';
 import { LearnMoreLinkComponent } from '../../shared/learn-more-link/learn-more-link.component';
 import { ProjectLabelComponent } from '../../shared/project-label/project-label.component';
+import { StoreLinksComponent } from '../../shared/store-links/store-links.component';
 
 @Component({
   selector: 'app-project-section',
-  imports: [ProjectLabelComponent, LaptopMockupComponent, LearnMoreLinkComponent],
+  imports: [
+    ProjectLabelComponent,
+    LaptopMockupComponent,
+    LearnMoreLinkComponent,
+    StoreLinksComponent,
+  ],
   templateUrl: './project-section.component.html',
   host: { class: 'block' },
 })
@@ -15,7 +27,7 @@ export class ProjectSectionComponent {
   readonly index = input.required<number>();
 
   readonly effectiveLayout = computed<ProjectLayout>(
-    () => this.project().layout ?? (this.index() % 2 === 0 ? 'split' : 'center')
+    () => this.project().layout ?? (this.index() % 2 === 0 ? 'center' : 'split')
   );
 
   readonly laptopMockup = computed<LaptopMockup | null>(() => {
@@ -26,6 +38,24 @@ export class ProjectSectionComponent {
   readonly mobileMockup = computed<MobileMockup | null>(() => {
     const mockup = this.project().mockup;
     return mockup.type === 'mobile' ? mockup : null;
+  });
+
+  readonly responsiveImageMockup = computed<ResponsiveImageMockup | null>(() => {
+    const mockup = this.project().mockup;
+    return mockup.type === 'responsive-image' ? mockup : null;
+  });
+
+  readonly backgroundImageStyle = computed(() => {
+    const bg = this.project().backgroundImage;
+    return bg ? `url('${bg}')` : null;
+  });
+
+  readonly centerSectionClasses = computed(() => {
+    const base =
+      'relative flex h-svh w-full snap-start flex-col items-center justify-center bg-white bg-cover bg-center';
+    return this.responsiveImageMockup()
+      ? `${base} max-md:h-auto max-md:min-h-svh max-md:py-24`
+      : base;
   });
 
   readonly leftColumnClasses = computed(() => {

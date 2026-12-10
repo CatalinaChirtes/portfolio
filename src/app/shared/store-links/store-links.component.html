@@ -1,0 +1,18 @@
+<div class="mt-4 flex items-center justify-center gap-[20px] max-md:gap-[10px]">
+  @for (store of links(); track store.url) {
+    <a
+      [href]="store.url"
+      target="_blank"
+      rel="noopener noreferrer"
+      [attr.aria-label]="store.ariaLabel"
+      class="inline-block transition-transform duration-200 hover:scale-[1.03]"
+    >
+      <img
+        [src]="store.badgeSrc"
+        [alt]="store.alt"
+        loading="lazy"
+        class="h-[44px] w-auto max-sm:h-[40px]"
+      />
+    </a>
+  }
+</div>

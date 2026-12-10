@@ -26,7 +26,7 @@ describe('HeroSectionComponent', () => {
     expect(overlay?.className).toContain('bg-[#F3EADB]');
     expect(spans.length).toBe(2);
     expect(spans[0].textContent?.trim()).toBe('cătălina');
-    expect(spans[1].textContent?.trim()).toBe('chirtes');
+    expect(spans[1].textContent?.trim()).toBe('chirteș');
     expect(spans[0].classList.contains('font-extrabold')).toBe(true);
     expect(spans[1].classList.contains('font-extrabold')).toBe(true);
     expect(el.textContent).not.toContain('frontend developer');

@@ -4,13 +4,39 @@ import { Project } from '../models/project.model';
  * Single source of truth for portfolio projects.
  *
  * - Reorder items here to change their order on the page and in the left dot navigation.
- * - Layouts automatically alternate between dark split (even index) and light center (odd index)
+ * - Layouts automatically alternate between light center (even index) and dark split (odd index)
  *   unless `layout` is explicitly overridden on a project.
  */
 export const PROJECTS: Project[] = [
   {
+    id: 'the-inner-mapping-inside',
+    label: 'Angular Ionic',
+    title: 'The Inner: Mapping Inside',
+    description: 'Mindfulness app made in Romania that starts from how you feel',
+    mockup: {
+      type: 'responsive-image',
+      desktopSrc: 'projects/the-inner-mapping-inside/home-desktop.jpg',
+      mobileSrc: 'projects/the-inner-mapping-inside/home-mobile.jpg',
+      alt: 'The Inner: Mapping Inside app preview',
+    },
+    storeLinks: [
+      {
+        url: 'https://play.google.com/store/apps/details?id=com.inner.app&hl=en',
+        badgeSrc: 'projects/the-inner-mapping-inside/Google-Play-Store.svg',
+        alt: 'Get it on Google Play',
+        ariaLabel: 'Get it on Google Play',
+      },
+      {
+        url: 'https://apps.apple.com/ro/app/inner-mapping-inside/id6787031887',
+        badgeSrc: 'projects/the-inner-mapping-inside/App-Store.svg',
+        alt: 'Download on the App Store',
+        ariaLabel: 'Download on the App Store',
+      },
+    ],
+  },
+  {
     id: 'jazz-in-the-park',
-    label: 'Angular app',
+    label: 'Angular',
     title: 'Jazz in the Park Competition',
     description:
       'Voting platform used live during the 2025 edition of the Jazz in the Park music competition.',
@@ -31,7 +57,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'google-books',
-    label: 'Full Stack app',
+    label: 'Angular',
     title: 'Google Books Browser',
     description: 'A book search engine that gives users real-time updates.',
     backgroundImage: 'projects/google-books/pages.jpg',
@@ -50,7 +76,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'parking-portal',
-    label: 'Full Stack app',
+    label: 'Angular',
     title: 'Parking Portal',
     description: 'A car plate registration system for university parking.',
     backgroundImage: 'projects/parking-portal/pages.jpg',
@@ -67,7 +93,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'thesis',
-    label: 'Angular app',
+    label: 'Angular',
     title: 'Clothing Classification with Machine Learning',
     description:
       'A comparative analysis of three proposed CNN-based algorithms at the clothing classification task.',
@@ -87,7 +113,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'rent-a-bauhof',
-    label: 'Adobe XD design',
+    label: 'Adobe XD',
     title: 'Rent-A-Bauhof',
     description:
       'A platform for borrowing and renting machinery with the people in your community.',
@@ -105,7 +131,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'school',
-    label: 'Adobe XD design',
+    label: 'Adobe XD',
     title: 'Grundschule Elementary School',
     description: 'Homepage concept for an elementary school website.',
     backgroundImage: 'projects/school/pages.jpg',
@@ -121,7 +147,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'gemeinde-cms',
-    label: 'Adobe XD design',
+    label: 'Adobe XD',
     title: 'GemeindeCMS',
     description:
       'A mobile platform dedicated to news, alerts and events for the members of a community.',
@@ -136,7 +162,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'townhalls',
-    label: 'Adobe XD design',
+    label: 'Adobe XD',
     title: 'Townhall Websites',
     description:
       'Presentation websites with news and important information for townhalls.',
@@ -157,7 +183,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'wise-perform',
-    label: 'Adobe XD design',
+    label: 'Adobe XD',
     title: 'Wise Perform',
     description: 'Web platform for creating and supervising custom surveys.',
     backgroundImage: 'projects/wise-perform/pages.jpg',
@@ -174,7 +200,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'brew-buddy',
-    label: 'Angular Ionic app',
+    label: 'Angular Ionic',
     title: 'Brew Buddy',
     description:
       'An intuitive mobile tea companion that allows users to manage their tea collection.',
@@ -183,7 +209,7 @@ export const PROJECTS: Project[] = [
       type: 'mobile',
       src: 'projects/brew-buddy/home.svg',
       alt: 'Brew Buddy Home Page',
-      size: 'tall',
+      size: 'default',
     },
     link: {
       url: 'https://github.com/CatalinaChirtes/brew-buddy',
@@ -191,7 +217,7 @@ export const PROJECTS: Project[] = [
   },
   {
     id: 'solar-solutions',
-    label: 'Figma design',
+    label: 'Figma',
     title: 'Solar Solutions',
     description:
       'Web platform for recommending and building solar panel solutions.',
