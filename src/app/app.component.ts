@@ -106,7 +106,7 @@ export class AppComponent {
 
     const scrollPosition = container.scrollTop;
     const viewportHeight = container.clientHeight || window.innerHeight || 1;
-    this.heroProgress.set(Math.min(1, Math.max(0, scrollPosition / viewportHeight)));
+    this.heroProgress.set(Math.min(2, Math.max(0, scrollPosition / viewportHeight)));
 
     const maxScroll = container.scrollHeight - container.clientHeight;
     this.scrollProgress.set(maxScroll > 0 ? Math.min(1, Math.max(0, scrollPosition / maxScroll)) : 0);

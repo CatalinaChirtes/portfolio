@@ -1,30 +1,87 @@
-<section id="hero" class="relative h-[200svh] w-full">
-  <!-- Two scroll-snap stops: top (intro cover) and 100svh (fully revealed hero video) -->
+<section id="hero" class="relative h-[300svh] w-full">
+  <!-- Three scroll-snap stops:
+       0svh   -> intro knockout cover
+       100svh -> full-display video
+       200svh -> video shrunk & paused as framed image over rgb(30, 53, 39) with counter-scrolling text behind -->
   <div aria-hidden="true" class="pointer-events-none absolute top-0 left-0 h-svh w-full snap-start"></div>
   <div aria-hidden="true" class="pointer-events-none absolute top-[100svh] left-0 h-svh w-full snap-start"></div>
+  <div aria-hidden="true" class="pointer-events-none absolute top-[200svh] left-0 h-svh w-full snap-start"></div>
 
-  <div class="sticky top-0 isolate h-svh w-full overflow-hidden bg-[#140F0B]">
-    <img
-      src="hero/main-screen.jpg"
-      alt="Main Screen"
-      class="absolute inset-0 z-0 h-full w-full object-cover object-[40%_60%]"
-      loading="lazy"
-    />
-
-    <video
-      [muted]="true"
-      autoplay
-      muted
-      loop
-      playsinline
-      class="absolute inset-0 z-[1] h-full w-full object-cover object-[40%_60%]"
+  <div class="hero-stage sticky top-0 isolate h-svh w-full overflow-hidden bg-[#1E3527]">
+    <!-- Desktop: behind the 16:9 frame; Mobile (<=600px): positioned cleanly underneath the square frame -->
+    <div
+      class="hero-marquee-stage pointer-events-none absolute inset-x-0 z-[1] flex select-none flex-col items-center gap-4 overflow-hidden will-change-[opacity,transform]"
+      [style.opacity]="marqueeOpacity()"
+      [style.transform]="marqueeTransform()"
     >
-      <source src="hero/animation.mp4" type="video/mp4" />
-    </video>
+      <!-- Row 1: #CBDB6B90 Roboto Mono lowercase scrolling left -->
+      <div class="w-full overflow-hidden">
+        <div
+          class="hero-marquee-left flex w-max items-center whitespace-nowrap font-mono font-bold lowercase leading-[1.06] tracking-[-0.03em] text-[#CBDB6B90]"
+          style="font-size: var(--hero-marquee-size)"
+        >
+          <span class="pr-[0.6em]">i design &amp; build interfaces that feel warm, honest &amp; a little playful</span>
+          <span aria-hidden="true" class="pr-[0.6em]">i design &amp; build interfaces that feel warm, honest &amp; a little playful</span>
+        </div>
+      </div>
+
+      <!-- Row 2: #F3EADB90 Inter lowercase scrolling right (opposite direction) -->
+      <div class="w-full overflow-hidden">
+        <div
+          class="hero-marquee-right flex w-max items-center whitespace-nowrap font-sans font-extrabold lowercase leading-[1.06] tracking-[-0.04em] text-[#F3EADB90]"
+          style="font-size: var(--hero-marquee-size)"
+        >
+          <span class="pr-[0.35em]">Frontend developer &amp; UI/UX designer from Timișoara. Apps, websites, wireframes, logos and the odd mascots.</span>
+          <span aria-hidden="true" class="pr-[0.35em]">Frontend developer &amp; UI/UX designer from Timișoara. Apps, websites, wireframes, logos and the odd mascots.</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Centered video frame (16:9 desktop, 1:1 square shifted up on mobile) with sharp corners, pauses on frame -->
+    <div
+      class="absolute left-1/2 z-[2] -translate-x-1/2 -translate-y-1/2 overflow-hidden bg-[#140F0B] will-change-[width,height,top]"
+      [style.top]="videoFrameTop()"
+      [style.width]="videoFrameWidth()"
+      [style.height]="videoFrameHeight()"
+    >
+      <img
+        src="hero/main-screen.jpg"
+        alt="Main Screen"
+        class="absolute inset-0 z-0 h-full w-full object-cover object-[40%_60%]"
+        loading="lazy"
+      />
+
+      <video
+        #heroVideo
+        [muted]="true"
+        autoplay
+        muted
+        loop
+        playsinline
+        class="absolute inset-0 z-[1] h-full w-full object-cover object-[40%_60%]"
+      >
+        <source src="hero/animation.mp4" type="video/mp4" />
+      </video>
+
+      <!-- Gradual dark green contrast filter as the video shrinks into its frame -->
+      <div
+        aria-hidden="true"
+        class="hero-image-tint pointer-events-none absolute inset-0 z-[2] bg-[#1E3527] will-change-[opacity]"
+        [style.opacity]="imageTintOpacity()"
+      ></div>
+    </div>
+
+    <!-- Scroll-scrubbed handwritten SVG overlaid on top of the shrinking image -->
+    <div
+      class="pointer-events-none absolute left-1/2 z-[3] -translate-x-1/2 -translate-y-1/2"
+      [style.top]="videoFrameTop()"
+    >
+      <app-handwritten-greeting [progress]="handwritingProgress()" />
+    </div>
 
     <!-- Reference Version C knockout: #F3EADB with mix-blend-mode: screen and #000 Inter 800 text -->
     <div
-      class="pointer-events-none absolute inset-0 z-[2] flex origin-[50%_46%] select-none flex-col items-center justify-center bg-[#F3EADB] mix-blend-screen will-change-[transform,opacity]"
+      class="pointer-events-none absolute inset-0 z-[4] flex origin-[50%_46%] select-none flex-col items-center justify-center bg-[#F3EADB] mix-blend-screen will-change-[transform,opacity]"
       [style.transform]="knockoutTransform()"
       [style.opacity]="knockoutOpacity()"
       [style.visibility]="isOverlayHidden() ? 'hidden' : 'visible'"
