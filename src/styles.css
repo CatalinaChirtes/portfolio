@@ -204,6 +204,30 @@
   -webkit-text-stroke: 1.5px var(--color-bark);
 }
 
+.about-mark {
+  background: linear-gradient(
+    transparent 55%,
+    var(--color-latte) 55%,
+    var(--color-latte) 92%,
+    transparent 92%
+  );
+  padding: 0 0.08em;
+}
+
+.about-sticker {
+  rotate: var(--sticker-rotate, 0deg);
+  transition:
+    rotate 0.35s cubic-bezier(0.3, 1.5, 0.5, 1),
+    scale 0.35s cubic-bezier(0.3, 1.5, 0.5, 1);
+}
+
+.about-sticker:hover,
+.about-sticker:focus-visible,
+.about-sticker.is-tilted {
+  rotate: var(--sticker-hover-rotate, 8deg);
+  scale: 1.06;
+}
+
 .offtrack-marquee {
   animation: hero-marquee-left 54s linear infinite;
 }

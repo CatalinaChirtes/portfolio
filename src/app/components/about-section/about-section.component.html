@@ -1,82 +1,92 @@
-<section id="about" class="relative flex h-svh w-full snap-start max-sm:h-auto max-sm:min-h-svh">
-  <div class="flex w-full flex-row max-sm:flex-col">
-    <div
-      class="w-1/2 bg-cover bg-center bg-no-repeat max-lg:w-[40%] max-md:w-[30%] max-sm:h-80 max-sm:w-full"
-      style="background-image: url('about/profile.jpeg')"
-    ></div>
-
-    <div
-      class="flex w-1/2 flex-col justify-center gap-8 p-24 max-xl:p-12 max-lg:w-[60%] max-lg:p-8 max-md:w-[70%] max-sm:w-full"
-    >
-      <p class="m-0 text-left text-[28px] font-normal max-md:text-[17px]">
-        hi, i'm cătălina 🌸
-      </p>
-
-      <div>
-        <p
-          class="relative m-0 inline-block text-left text-[28px] font-normal max-md:text-[17px] after:pointer-events-none after:absolute after:-bottom-1 after:left-0 after:h-[45%] after:w-full after:bg-white/95 max-md:after:h-[55%]"
-        >
-          about me
-        </p>
-        <div class="flex flex-col gap-4">
-          <p class="m-0 text-left text-[17px] font-normal max-md:text-[14px]">
-            💻 For the past five years, I have been working as a
-            <span class="text-brand-rose">frontend developer</span> using
-            <span class="text-brand-rose">Angular</span>, building both
-            <span class="text-brand-rose">web</span> and
-            <span class="text-brand-rose">mobile</span> apps.
-          </p>
-          <p class="m-0 text-left text-[17px] font-normal max-md:text-[14px]">
-            🎨 I love exploring my creativity, and as a
-            <span class="text-brand-rose">UI/UX designer</span>, I was able to bring my concepts to
-            life with the help of tools such as <span class="text-brand-rose">Figma</span> and
-            <span class="text-brand-rose">Adobe XD</span>.
-          </p>
-        </div>
+<section
+  id="about"
+  class="relative flex min-h-svh w-full snap-start items-center overflow-x-clip bg-cream text-bark"
+>
+  <div
+    class="mx-auto flex w-full max-w-[1320px] flex-wrap items-center gap-x-20 gap-y-14 px-6 py-[120px] max-lg:gap-x-12 max-sm:px-4 max-sm:py-24"
+  >
+    <!-- Left column: rounded-top arched window photo (non-hoverable) + interactive illustrated stickers -->
+    <div class="relative mx-auto w-full max-w-[480px] flex-[1_1_360px]">
+      <div
+        class="aspect-[4/5] w-full overflow-hidden rounded-t-[999px] rounded-b-none bg-latte/30"
+      >
+        <img
+          src="about/about.jpg"
+          alt="Cătălina surrounded by pine trees"
+          loading="lazy"
+          decoding="async"
+          class="block h-full w-full object-cover object-bottom"
+        />
       </div>
 
-      <div>
-        <p
-          class="relative m-0 inline-block text-left text-[28px] font-normal max-md:text-[17px] after:pointer-events-none after:absolute after:-bottom-1 after:left-0 after:h-[45%] after:w-full after:bg-white/95 max-md:after:h-[55%]"
+      @for (sticker of stickers; track sticker.id) {
+        <button
+          type="button"
+          [attr.aria-label]="sticker.alt"
+          [attr.aria-pressed]="tiltedStickerId() === sticker.id"
+          class="about-sticker absolute z-[2] cursor-pointer border-0 bg-transparent p-0 select-none"
+          [class]="sticker.positionClass"
+          [class.is-tilted]="tiltedStickerId() === sticker.id"
+          [style.--sticker-rotate]="sticker.baseRotate"
+          [style.--sticker-hover-rotate]="sticker.hoverRotate"
+          (click)="toggleSticker(sticker.id)"
         >
-          academic background
+          <img
+            [src]="sticker.src"
+            [alt]="sticker.alt"
+            loading="lazy"
+            decoding="async"
+            class="block h-auto w-full"
+          />
+        </button>
+      }
+    </div>
+
+    <!-- Right column: straight Roboto Mono subtitle, headline, bio, brown skill pills, straight CTA -->
+    <div class="flex flex-[1.3_1_440px] flex-col gap-6">
+      <span class="font-mono text-[15px] font-medium tracking-[0.04em] text-chestnut">
+        about me
+      </span>
+
+      <h2
+        class="m-0 font-sans font-extrabold leading-[0.9] tracking-[-0.07em] text-bark"
+        style="font-size: clamp(48px, 6.5vw, 102px)"
+      >
+        hi, i’m <span class="about-mark">cătălina</span>.
+      </h2>
+
+      <div class="flex flex-col gap-4">
+        <p class="m-0 font-sans text-[19px] font-normal leading-[1.6] text-walnut max-sm:text-[16px]">
+          For the past five years, I have been working as a frontend developer using Angular,
+          building both web and mobile apps.
         </p>
-        <p class="m-0 text-left text-[17px] font-normal max-md:text-[14px]">
-          🎓 I recently obtained my
-          <span class="text-brand-rose">
-            Master's degree in Artificial Intelligence and Distributed Computing
+        <p class="m-0 font-sans text-[19px] font-normal leading-[1.6] text-walnut max-sm:text-[16px]">
+          I love exploring my creativity, and as a UI/UX designer, I was able to bring my concepts
+          to life with the help of tools such as Figma and Adobe XD.
+        </p>
+      </div>
+
+      <div class="flex flex-wrap gap-2.5 pt-1">
+        @for (skill of skills; track skill.label) {
+          <span
+            class="rounded-full px-4 py-2 font-mono text-[13px] font-normal text-bark"
+            [class]="skill.bgClass"
+            [style.rotate]="skill.rotate"
+          >
+            {{ skill.label }}
           </span>
-          from the West University of Timișoara.
-        </p>
+        }
       </div>
 
-      <div>
-        <p
-          class="relative m-0 inline-block text-left text-[28px] font-normal max-md:text-[17px] after:pointer-events-none after:absolute after:-bottom-1 after:left-0 after:h-[45%] after:w-full after:bg-white/95 max-md:after:h-[55%]"
-        >
-          hobbies &amp; life
-        </p>
-        <div class="flex flex-col gap-4">
-          <p class="m-0 text-left text-[17px] font-normal max-md:text-[14px]">
-            ☕️ Aside from work, I enjoy reading, travelling, baking, playing badminton, drinking
-            lots of tea &amp; coffee, taking care of my plants, and watching classic movies &amp;
-            sitcoms.
-          </p>
-          <div class="flex flex-row items-center gap-4 max-sm:flex-col max-sm:items-start">
-            <div class="flex flex-col gap-4">
-              <p class="m-0 text-left text-[17px] font-normal max-md:text-[14px]">
-                🐾 Did I mention that I have two <span class="text-brand-rose">cats</span>? Țiți
-                and Miți.
-              </p>
-              <p class="m-0 text-left text-[17px] font-normal max-md:text-[14px]">
-                🦜 Oh, and the latest addition to the family, Winnie the
-                <span class="text-brand-rose">cockatiel</span>.
-              </p>
-            </div>
-            <img class="h-auto w-1/2 max-sm:w-full" src="about/cats.png" alt="Cats" />
-          </div>
-        </div>
-      </div>
+      <a
+        href="CV.pdf"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mt-2 inline-flex h-14 self-start items-center gap-2.5 rounded-full bg-bark px-7 font-sans text-[15px] font-semibold text-cream no-underline transition-all duration-200 hover:-translate-y-0.5 hover:bg-walnut"
+      >
+        <span>download resume</span>
+        <span aria-hidden="true">↓</span>
+      </a>
     </div>
   </div>
 </section>

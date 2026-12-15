@@ -63,25 +63,24 @@
           <button
             type="button"
             class="cursor-pointer border-0 bg-transparent p-0 text-left text-[14px] font-normal text-white/75 transition-colors hover:text-white"
-            (click)="onNavigate('about')"
-          >
-            About
-          </button>
-          <button
-            type="button"
-            class="cursor-pointer border-0 bg-transparent p-0 text-left text-[14px] font-normal text-white/75 transition-colors hover:text-white"
             (click)="onNavigate('work')"
           >
             Work
           </button>
-          <a
-            href="CV.pdf"
-            target="_blank"
-            rel="noopener noreferrer"
-            class="text-left text-[14px] font-normal text-white/75 no-underline transition-colors hover:text-white"
+          <button
+            type="button"
+            class="cursor-pointer border-0 bg-transparent p-0 text-left text-[14px] font-normal text-white/75 transition-colors hover:text-white"
+            (click)="onNavigate('off-track')"
           >
-            Resume
-          </a>
+            Off Track
+          </button>
+          <button
+            type="button"
+            class="cursor-pointer border-0 bg-transparent p-0 text-left text-[14px] font-normal text-white/75 transition-colors hover:text-white"
+            (click)="onNavigate('about')"
+          >
+            About
+          </button>
         </div>
 
         <div class="flex flex-col gap-3">
@@ -104,15 +103,16 @@
           >
             GitHub
           </a>
+          <a
+            href="CV.pdf"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="text-left text-[14px] font-normal text-white/75 no-underline transition-colors hover:text-white"
+          >
+            Resume
+          </a>
         </div>
       </div>
-    </div>
-
-    <div
-      class="mt-14 flex items-center justify-between font-mono text-[12px] text-white/45 max-sm:mt-8 max-sm:flex-col max-sm:items-start max-sm:gap-1"
-    >
-      <p class="m-0 text-left">&copy; {{ currentYear }}</p>
-      <p class="m-0 text-left">Built with Angular &amp; Tailwind</p>
     </div>
   </div>
 

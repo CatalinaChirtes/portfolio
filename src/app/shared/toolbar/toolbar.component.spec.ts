@@ -21,19 +21,19 @@ describe('ToolbarComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should render fixed adaptive-contrast bar with name, resume, about, work, and contact', () => {
+  it('should render fixed adaptive-contrast bar with about after off track', () => {
     const el = fixture.nativeElement as HTMLElement;
     const bar = el.querySelector('.fixed.mix-blend-difference');
     const hrefs = Array.from(el.querySelectorAll('a')).map((a) => a.getAttribute('href'));
     const listIcon = el.querySelector('img[src="icons/list.svg"]');
+    const centerLabels = Array.from(
+      el.querySelectorAll('.justify-self-center a, .justify-self-center button')
+    ).map((node) => node.textContent?.trim());
 
     expect(bar).toBeTruthy();
     expect(listIcon?.classList.contains('invert')).toBe(true);
     expect(el.textContent).toContain('cătălina chirteș');
-    expect(el.textContent).toContain('resume');
-    expect(el.textContent).toContain('about');
-    expect(el.textContent).toContain('work');
-    expect(el.textContent).toContain('off track');
+    expect(centerLabels).toEqual(['resume', 'work', 'off track', 'about']);
     expect(el.textContent).toContain('contact');
     expect(hrefs).toContain('CV.pdf');
     expect(hrefs).not.toContain('https://www.linkedin.com/in/catalina-adela-chirtes/');

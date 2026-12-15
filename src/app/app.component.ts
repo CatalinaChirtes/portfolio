@@ -109,8 +109,7 @@ export class AppComponent {
   private updateScrollState(): void {
     const container = this.scrollContainer()?.nativeElement;
     const hero = this.heroEl()?.nativeElement;
-    const about = this.aboutEl()?.nativeElement;
-    if (!container || !hero || !about) return;
+    if (!container || !hero) return;
 
     const scrollPosition = container.scrollTop;
     const viewportHeight = container.clientHeight || window.innerHeight || 1;
@@ -119,7 +118,7 @@ export class AppComponent {
     const maxScroll = container.scrollHeight - container.clientHeight;
     this.scrollProgress.set(maxScroll > 0 ? Math.min(1, Math.max(0, scrollPosition / maxScroll)) : 0);
 
-    const totalHeightBeforeProjects = hero.getBoundingClientRect().height + about.scrollHeight;
+    const totalHeightBeforeProjects = hero.getBoundingClientRect().height;
 
     const offTrack = this.offTrackEl()?.nativeElement;
     const isBeforeOffTrack =

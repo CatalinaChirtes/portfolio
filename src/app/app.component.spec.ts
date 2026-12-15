@@ -59,13 +59,20 @@ describe('AppComponent', () => {
     expect(dots.length).toBe(PROJECTS.length);
   });
 
-  it('should render the off track section and current year in the footer', async () => {
+  it('should render the off track section, about section underneath it, and footer links', async () => {
     const fixture = TestBed.createComponent(AppComponent);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
-    const offTrack = compiled.querySelector('app-off-track-section');
+    const offTrack = compiled.querySelector('app-off-track-section') as HTMLElement;
+    const about = compiled.querySelector('app-about-section') as HTMLElement;
     const footer = compiled.querySelector('footer');
+
     expect(offTrack?.textContent).toContain('off track.');
-    expect(footer?.textContent).toContain(String(new Date().getFullYear()));
+    expect(about?.textContent).toContain('about me');
+    expect(
+      Boolean(offTrack.compareDocumentPosition(about) & Node.DOCUMENT_POSITION_FOLLOWING)
+    ).toBe(true);
+    expect(footer?.textContent).toContain('Off Track');
+    expect(footer?.textContent).toContain('Resume');
   });
 });

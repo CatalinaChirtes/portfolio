@@ -21,7 +21,7 @@ describe('FooterComponent', () => {
     expect(component).toBeTruthy();
   });
 
-  it('should render the footer background SVG, tagline, year, and 800-weight wordmark', () => {
+  it('should render the footer background SVG, tagline, and 800-weight wordmark without copyright or built-with text', () => {
     const el = fixture.nativeElement as HTMLElement;
     const bgImg = el.querySelector('img[src="icons/footer.svg"]');
     const wordmark = el.querySelector('svg text');
@@ -33,11 +33,11 @@ describe('FooterComponent', () => {
       'design & build interfaces that feel warm, honest & a little playful'
     );
     expect(el.textContent).not.toContain('a little playful.');
-    expect(el.textContent).toContain(`© ${new Date().getFullYear()}`);
-    expect(el.textContent).not.toContain('All rights reserved');
+    expect(el.textContent).not.toContain('©');
+    expect(el.textContent).not.toContain('Built with Angular');
   });
 
-  it('should emit navigation targets when Explore buttons are clicked', () => {
+  it('should emit navigation targets in order when Explore buttons are clicked', () => {
     const emitted: FooterNavTarget[] = [];
     component.navigate.subscribe((target) => emitted.push(target));
 
@@ -46,14 +46,22 @@ describe('FooterComponent', () => {
     );
     buttons.forEach((btn) => btn.click());
 
-    expect(emitted).toEqual(['hero', 'about', 'work']);
+    expect(emitted).toEqual(['hero', 'work', 'off-track', 'about']);
   });
 
-  it('should include links to CV.pdf, LinkedIn, and GitHub', () => {
+  it('should include LinkedIn, GitHub, and Resume links in Connect', () => {
     const el = fixture.nativeElement as HTMLElement;
-    const hrefs = Array.from(el.querySelectorAll('a')).map((a) => a.getAttribute('href'));
-    expect(hrefs).toContain('CV.pdf');
-    expect(hrefs).toContain('https://www.linkedin.com/in/catalina-adela-chirtes/');
-    expect(hrefs).toContain('https://github.com/CatalinaChirtes');
+    const connectColumn = Array.from(el.querySelectorAll('div')).find(
+      (d) => d.firstElementChild?.textContent?.trim() === 'Connect'
+    );
+    const connectHrefs = Array.from(connectColumn?.querySelectorAll('a') ?? []).map((a) =>
+      a.getAttribute('href')
+    );
+
+    expect(connectHrefs).toEqual([
+      'https://www.linkedin.com/in/catalina-adela-chirtes/',
+      'https://github.com/CatalinaChirtes',
+      'CV.pdf',
+    ]);
   });
 });

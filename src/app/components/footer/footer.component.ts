@@ -1,7 +1,7 @@
 import { Component, ElementRef, afterNextRender, output, signal, viewChild } from '@angular/core';
 import { MatButtonModule } from '@angular/material/button';
 
-export type FooterNavTarget = 'hero' | 'about' | 'work';
+export type FooterNavTarget = 'hero' | 'work' | 'off-track' | 'about';
 
 @Component({
   selector: 'app-footer',
@@ -10,7 +10,6 @@ export type FooterNavTarget = 'hero' | 'about' | 'work';
   host: { class: 'block' },
 })
 export class FooterComponent {
-  readonly currentYear = new Date().getFullYear();
   readonly navigate = output<FooterNavTarget>();
   readonly wordmarkViewBox = signal('0 0 820 97');
 
