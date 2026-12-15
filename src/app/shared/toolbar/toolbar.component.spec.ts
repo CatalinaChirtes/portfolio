@@ -33,22 +33,24 @@ describe('ToolbarComponent', () => {
     expect(el.textContent).toContain('resume');
     expect(el.textContent).toContain('about');
     expect(el.textContent).toContain('work');
+    expect(el.textContent).toContain('off track');
     expect(el.textContent).toContain('contact');
     expect(hrefs).toContain('CV.pdf');
     expect(hrefs).not.toContain('https://www.linkedin.com/in/catalina-adela-chirtes/');
     expect(hrefs).not.toContain('https://github.com/CatalinaChirtes');
   });
 
-  it('should emit navigation targets for hero, about, work, and contact', () => {
+  it('should emit navigation targets for hero, about, work, off-track, and contact', () => {
     const emitted: NavTarget[] = [];
     component.navigate.subscribe((target) => emitted.push(target));
 
     component.onNavigate('hero');
     component.onNavigate('about');
     component.onNavigate('work');
+    component.onNavigate('off-track');
     component.onNavigate('contact');
 
-    expect(emitted).toEqual(['hero', 'about', 'work', 'contact']);
+    expect(emitted).toEqual(['hero', 'about', 'work', 'off-track', 'contact']);
   });
 
   it('should open the dark knockout mobile menu, navigate, and close it', async () => {

@@ -1,7 +1,7 @@
 import { Component, input, output, signal } from '@angular/core';
 import { MatToolbarModule } from '@angular/material/toolbar';
 
-export type NavTarget = 'hero' | 'about' | 'work' | 'contact';
+export type NavTarget = 'hero' | 'about' | 'work' | 'off-track' | 'contact';
 
 @Component({
   selector: 'app-toolbar',

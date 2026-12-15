@@ -119,10 +119,9 @@ function buildStrokes(): HandwritingStroke[] {
         <path
           [attr.d]="stroke.d"
           [attr.stroke-width]="stroke.strokeWidth"
-          stroke="#CBDB6B"
           stroke-linecap="round"
           stroke-linejoin="round"
-          class="handwriting-stroke"
+          class="handwriting-stroke stroke-lime"
           [attr.stroke-dasharray]="stroke.dash"
           [attr.stroke-dashoffset]="stroke.offset"
           [style.opacity]="stroke.opacity"

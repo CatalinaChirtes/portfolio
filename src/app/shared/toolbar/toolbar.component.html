@@ -41,6 +41,13 @@
         >
           work
         </button>
+        <button
+          type="button"
+          class="cursor-pointer whitespace-nowrap border-0 bg-transparent p-0 font-mono text-[13px] font-normal tracking-[0.04em] text-white hover:font-bold"
+          (click)="onNavigate('off-track')"
+        >
+          off track
+        </button>
       </div>
 
       <div class="pointer-events-auto justify-self-end">
@@ -78,7 +85,7 @@
     role="dialog"
     aria-modal="true"
     aria-label="Navigation menu"
-    class="fixed inset-0 z-[1000] isolate hidden overflow-hidden bg-[#111011] max-md:block"
+    class="fixed inset-0 z-[1000] isolate hidden overflow-hidden bg-charcoal max-md:block"
   >
     <img
       src="hero/main-screen.jpg"
@@ -100,7 +107,7 @@
     <!-- Dark translucent multiply layer: background subtly reveals the video, white Inter 800 text punches straight through -->
     <nav
       aria-label="Mobile navigation"
-      class="relative z-[2] flex h-full w-full flex-col items-center justify-center gap-3 bg-[#262225] mix-blend-multiply"
+      class="relative z-[2] flex h-full w-full flex-col items-center justify-center gap-3 bg-plum-dark mix-blend-multiply"
     >
       <a
         href="CV.pdf"
@@ -124,6 +131,13 @@
         (click)="onMobileNavigate('work')"
       >
         work
+      </button>
+      <button
+        type="button"
+        class="cursor-pointer border-0 bg-transparent p-0 font-sans text-[clamp(2.75rem,12vw,4.5rem)] font-extrabold leading-[1.08] tracking-[-0.05em] text-white transition-transform duration-200 hover:scale-105"
+        (click)="onMobileNavigate('off-track')"
+      >
+        off track
       </button>
       <button
         type="button"

@@ -7,17 +7,17 @@
   <div aria-hidden="true" class="pointer-events-none absolute top-[100svh] left-0 h-svh w-full snap-start"></div>
   <div aria-hidden="true" class="pointer-events-none absolute top-[200svh] left-0 h-svh w-full snap-start"></div>
 
-  <div class="hero-stage sticky top-0 isolate h-svh w-full overflow-hidden bg-[#1E3527]">
+  <div class="hero-stage sticky top-0 isolate h-svh w-full overflow-hidden bg-forest">
     <!-- Desktop: behind the 16:9 frame; Mobile (<=600px): positioned cleanly underneath the square frame -->
     <div
       class="hero-marquee-stage pointer-events-none absolute inset-x-0 z-[1] flex select-none flex-col items-center gap-4 overflow-hidden will-change-[opacity,transform]"
       [style.opacity]="marqueeOpacity()"
       [style.transform]="marqueeTransform()"
     >
-      <!-- Row 1: #CBDB6B90 Roboto Mono lowercase scrolling left -->
+      <!-- Row 1: lime Roboto Mono lowercase scrolling left -->
       <div class="w-full overflow-hidden">
         <div
-          class="hero-marquee-left flex w-max items-center whitespace-nowrap font-mono font-bold lowercase leading-[1.06] tracking-[-0.03em] text-[#CBDB6B90]"
+          class="hero-marquee-left flex w-max items-center whitespace-nowrap font-mono font-bold lowercase leading-[1.06] tracking-[-0.03em] text-lime/[0.565]"
           style="font-size: var(--hero-marquee-size)"
         >
           <span class="pr-[0.6em]">i design &amp; build interfaces that feel warm, honest &amp; a little playful</span>
@@ -25,10 +25,10 @@
         </div>
       </div>
 
-      <!-- Row 2: #F3EADB90 Inter lowercase scrolling right (opposite direction) -->
+      <!-- Row 2: cream Inter lowercase scrolling right (opposite direction) -->
       <div class="w-full overflow-hidden">
         <div
-          class="hero-marquee-right flex w-max items-center whitespace-nowrap font-sans font-extrabold lowercase leading-[1.06] tracking-[-0.04em] text-[#F3EADB90]"
+          class="hero-marquee-right flex w-max items-center whitespace-nowrap font-sans font-extrabold lowercase leading-[1.06] tracking-[-0.04em] text-cream/[0.565]"
           style="font-size: var(--hero-marquee-size)"
         >
           <span class="pr-[0.35em]">Frontend developer &amp; UI/UX designer from Timișoara. Apps, websites, wireframes, logos and the odd mascots.</span>
@@ -39,7 +39,7 @@
 
     <!-- Centered video frame (16:9 desktop, 1:1 square shifted up on mobile) with sharp corners, pauses on frame -->
     <div
-      class="absolute left-1/2 z-[2] -translate-x-1/2 -translate-y-1/2 overflow-hidden bg-[#140F0B] will-change-[width,height,top]"
+      class="absolute left-1/2 z-[2] -translate-x-1/2 -translate-y-1/2 overflow-hidden bg-espresso will-change-[width,height,top]"
       [style.top]="videoFrameTop()"
       [style.width]="videoFrameWidth()"
       [style.height]="videoFrameHeight()"
@@ -66,7 +66,7 @@
       <!-- Gradual dark green contrast filter as the video shrinks into its frame -->
       <div
         aria-hidden="true"
-        class="hero-image-tint pointer-events-none absolute inset-0 z-[2] bg-[#1E3527] will-change-[opacity]"
+        class="hero-image-tint pointer-events-none absolute inset-0 z-[2] bg-forest will-change-[opacity]"
         [style.opacity]="imageTintOpacity()"
       ></div>
     </div>
@@ -79,9 +79,9 @@
       <app-handwritten-greeting [progress]="handwritingProgress()" />
     </div>
 
-    <!-- Reference Version C knockout: #F3EADB with mix-blend-mode: screen and #000 Inter 800 text -->
+    <!-- Reference Version C knockout: cream with mix-blend-mode: screen and #000 Inter 800 text -->
     <div
-      class="pointer-events-none absolute inset-0 z-[4] flex origin-[50%_46%] select-none flex-col items-center justify-center bg-[#F3EADB] mix-blend-screen will-change-[transform,opacity]"
+      class="pointer-events-none absolute inset-0 z-[4] flex origin-[50%_46%] select-none flex-col items-center justify-center bg-cream mix-blend-screen will-change-[transform,opacity]"
       [style.transform]="knockoutTransform()"
       [style.opacity]="knockoutOpacity()"
       [style.visibility]="isOverlayHidden() ? 'hidden' : 'visible'"

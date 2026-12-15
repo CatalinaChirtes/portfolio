@@ -20,7 +20,7 @@ describe('ScrollToTopComponent', () => {
   it('should render caret-up.svg and the white progress ring', () => {
     const el = fixture.nativeElement as HTMLElement;
     const caret = el.querySelector('img[src="icons/caret-up.svg"]');
-    const progressCircle = el.querySelector('circle[stroke="#ffffff"]');
+    const progressCircle = el.querySelector('circle.stroke-white');
 
     expect(caret).toBeTruthy();
     expect(progressCircle).toBeTruthy();

@@ -3,7 +3,7 @@
   aria-label="Scroll to top"
   [attr.tabindex]="visible() ? 0 : -1"
   [attr.aria-hidden]="!visible()"
-  class="group fixed right-6 z-[60] flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border-0 bg-[#111011]/85 p-0 backdrop-blur-md transition-all duration-300 ease-out hover:scale-110 active:scale-95 max-sm:right-4"
+  class="group fixed right-6 z-[60] flex h-12 w-12 cursor-pointer items-center justify-center rounded-full border-0 bg-charcoal/85 p-0 backdrop-blur-md transition-all duration-300 ease-out hover:scale-110 active:scale-95 max-sm:right-4"
   [class.bottom-6]="!isComplete()"
   [class.max-sm:bottom-4]="!isComplete()"
   [class.bottom-[calc(12.5vw+1.5rem)]]="isComplete()"
@@ -25,12 +25,11 @@
       cy="24"
       [attr.r]="radius"
       fill="none"
-      stroke="#ffffff"
       stroke-width="2.5"
       stroke-linecap="round"
       [attr.stroke-dasharray]="circumference"
       [attr.stroke-dashoffset]="strokeDashoffset()"
-      class="transition-[stroke-dashoffset] duration-150 ease-out"
+      class="stroke-white transition-[stroke-dashoffset] duration-150 ease-out"
     />
   </svg>
 

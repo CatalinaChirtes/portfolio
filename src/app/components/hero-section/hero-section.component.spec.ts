@@ -23,7 +23,7 @@ describe('HeroSectionComponent', () => {
     const spans = Array.from(overlay?.querySelectorAll('span') ?? []);
 
     expect(overlay).toBeTruthy();
-    expect(overlay?.className).toContain('bg-[#F3EADB]');
+    expect(overlay?.className).toContain('bg-cream');
     expect(spans.length).toBe(2);
     expect(spans[0].textContent?.trim()).toBe('cătălina');
     expect(spans[1].textContent?.trim()).toBe('chirteș');
@@ -37,26 +37,26 @@ describe('HeroSectionComponent', () => {
     const topMarquee = el.querySelector('.hero-marquee-left');
     const bottomMarquee = el.querySelector('.hero-marquee-right');
 
-    expect(stage?.className).toContain('bg-[#1E3527]');
+    expect(stage?.className).toContain('bg-forest');
     expect(topMarquee?.textContent).toContain(
       'i design & build interfaces that feel warm, honest & a little playful'
     );
     expect(topMarquee?.textContent).not.toContain('✦');
-    expect(topMarquee?.className).toContain('text-[#CBDB6B90]');
+    expect(topMarquee?.className).toContain('text-lime/[0.565]');
     expect(topMarquee?.className).toContain('font-mono');
     expect(topMarquee?.className).toContain('lowercase');
     expect(bottomMarquee?.textContent).toContain(
       'Frontend developer & UI/UX designer from Timișoara. Apps, websites, wireframes, logos and the odd mascots.'
     );
     expect(bottomMarquee?.textContent).not.toContain('✦');
-    expect(bottomMarquee?.className).toContain('text-[#F3EADB90]');
+    expect(bottomMarquee?.className).toContain('text-cream/[0.565]');
     expect(bottomMarquee?.className).toContain('lowercase');
     const handwritingSvg = el.querySelector('app-handwritten-greeting svg.handwriting-svg');
     const paths = handwritingSvg?.querySelectorAll('path.handwriting-stroke');
     expect(handwritingSvg).toBeTruthy();
     expect(handwritingSvg?.classList.contains('-rotate-[10deg]')).toBe(true);
     expect(paths?.length).toBe(14);
-    expect(paths?.[0].getAttribute('stroke')).toBe('#CBDB6B');
+    expect(paths?.[0].classList.contains('stroke-lime')).toBe(true);
     expect(el.querySelector('.hero-image-tint')).toBeTruthy();
     expect(el.querySelector('.hero-caption-above')).toBeNull();
     expect(el.querySelector('.hero-caption-below')).toBeNull();

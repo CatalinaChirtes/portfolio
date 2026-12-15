@@ -12,6 +12,7 @@ import { AboutSectionComponent } from './components/about-section/about-section.
 import { DotIndicatorComponent } from './components/dot-indicator/dot-indicator.component';
 import { FooterComponent, FooterNavTarget } from './components/footer/footer.component';
 import { HeroSectionComponent } from './components/hero-section/hero-section.component';
+import { OffTrackSectionComponent } from './components/off-track-section/off-track-section.component';
 import { ProjectSectionComponent } from './components/project-section/project-section.component';
 import { PROJECTS } from './data/projects.data';
 import { ScrollToTopComponent } from './shared/scroll-to-top/scroll-to-top.component';
@@ -29,6 +30,7 @@ type AppNavTarget = FooterNavTarget | NavTarget;
     HeroSectionComponent,
     AboutSectionComponent,
     ProjectSectionComponent,
+    OffTrackSectionComponent,
     FooterComponent,
   ],
   templateUrl: './app.component.html',
@@ -50,6 +52,7 @@ export class AppComponent {
   private readonly scrollContainer = viewChild<ElementRef<HTMLDivElement>>('scrollContainer');
   private readonly heroEl = viewChild<ElementRef<HTMLElement>>('heroEl');
   private readonly aboutEl = viewChild<ElementRef<HTMLElement>>('aboutEl');
+  private readonly offTrackEl = viewChild<ElementRef<HTMLElement>>('offTrackEl');
   private readonly footerEl = viewChild<ElementRef<HTMLElement>>('footerEl');
   private readonly projectEls = viewChildren<ElementRef<HTMLElement>>('projectEl');
 
@@ -79,6 +82,11 @@ export class AppComponent {
 
     if (target === 'about') {
       this.aboutEl()?.nativeElement.scrollIntoView({ behavior: 'smooth' });
+      return;
+    }
+
+    if (target === 'off-track') {
+      this.offTrackEl()?.nativeElement.scrollIntoView({ behavior: 'smooth' });
       return;
     }
 
@@ -113,6 +121,12 @@ export class AppComponent {
 
     const totalHeightBeforeProjects = hero.getBoundingClientRect().height + about.scrollHeight;
 
+    const offTrack = this.offTrackEl()?.nativeElement;
+    const isBeforeOffTrack =
+      !offTrack ||
+      offTrack.clientHeight === 0 ||
+      scrollPosition < offTrack.offsetTop - viewportHeight / 2;
+
     const footer = this.footerEl()?.nativeElement;
     const isBeforeFooter =
       !footer ||
@@ -120,7 +134,9 @@ export class AppComponent {
       scrollPosition < footer.offsetTop - footer.clientHeight / 2;
 
     this.showToolbar.set(isBeforeFooter);
-    this.showDots.set(scrollPosition >= totalHeightBeforeProjects - 50 && isBeforeFooter);
+    this.showDots.set(
+      scrollPosition >= totalHeightBeforeProjects - 50 && isBeforeOffTrack && isBeforeFooter
+    );
 
     const projectElements = this.projectEls();
     for (let index = 0; index < projectElements.length; index++) {

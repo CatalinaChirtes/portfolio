@@ -59,11 +59,13 @@ describe('AppComponent', () => {
     expect(dots.length).toBe(PROJECTS.length);
   });
 
-  it('should render the current year in the footer', async () => {
+  it('should render the off track section and current year in the footer', async () => {
     const fixture = TestBed.createComponent(AppComponent);
     await fixture.whenStable();
     const compiled = fixture.nativeElement as HTMLElement;
+    const offTrack = compiled.querySelector('app-off-track-section');
     const footer = compiled.querySelector('footer');
+    expect(offTrack?.textContent).toContain('off track.');
     expect(footer?.textContent).toContain(String(new Date().getFullYear()));
   });
 });
