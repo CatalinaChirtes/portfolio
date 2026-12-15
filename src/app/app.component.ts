@@ -43,6 +43,7 @@ export class AppComponent {
   readonly heroProgress = signal(0);
   readonly scrollProgress = signal(0);
   readonly showScrollTop = computed(() => this.scrollProgress() > 0.02);
+  readonly showToolbar = signal(true);
   readonly showDots = signal(false);
   readonly activeProjectIndex = signal(0);
 
@@ -118,6 +119,7 @@ export class AppComponent {
       footer.clientHeight === 0 ||
       scrollPosition < footer.offsetTop - footer.clientHeight / 2;
 
+    this.showToolbar.set(isBeforeFooter);
     this.showDots.set(scrollPosition >= totalHeightBeforeProjects - 50 && isBeforeFooter);
 
     const projectElements = this.projectEls();

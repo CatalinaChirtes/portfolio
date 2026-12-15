@@ -1,11 +1,18 @@
-<div class="pointer-events-none fixed inset-x-0 top-0 z-[50] text-white mix-blend-difference">
+<div
+  class="pointer-events-none fixed inset-x-0 top-0 z-[50] text-white mix-blend-difference transition-all duration-300"
+  [class.opacity-100]="visible()"
+  [class.visible]="visible()"
+  [class.opacity-0]="!visible()"
+  [class.invisible]="!visible()"
+  [attr.aria-hidden]="!visible()"
+>
   <mat-toolbar class="!bg-transparent !px-8 !font-mono !text-white max-md:!px-4">
     <div
       class="mx-auto grid w-full max-w-[1280px] grid-cols-[1fr_auto_1fr] items-center max-md:flex max-md:justify-between"
     >
       <button
         type="button"
-        class="pointer-events-auto m-0 cursor-pointer justify-self-start border-0 bg-transparent p-0 font-mono text-[13px] font-medium tracking-[0.04em] text-white transition-opacity hover:opacity-75"
+        class="pointer-events-auto m-0 cursor-pointer justify-self-start border-0 bg-transparent p-0 font-mono text-[13px] font-normal tracking-[0.04em] text-white transition-opacity hover:opacity-75"
         (click)="onNavigate('hero')"
       >
         cătălina chirteș
@@ -16,20 +23,20 @@
           href="CV.pdf"
           target="_blank"
           rel="noopener noreferrer"
-          class="font-mono text-[13px] font-medium tracking-[0.04em] text-white no-underline hover:font-bold"
+          class="font-mono text-[13px] font-normal tracking-[0.04em] text-white no-underline hover:font-bold"
         >
           resume
         </a>
         <button
           type="button"
-          class="cursor-pointer border-0 bg-transparent p-0 font-mono text-[13px] font-medium tracking-[0.04em] text-white hover:font-bold"
+          class="cursor-pointer border-0 bg-transparent p-0 font-mono text-[13px] font-normal tracking-[0.04em] text-white hover:font-bold"
           (click)="onNavigate('about')"
         >
           about
         </button>
         <button
           type="button"
-          class="cursor-pointer border-0 bg-transparent p-0 font-mono text-[13px] font-medium tracking-[0.04em] text-white hover:font-bold"
+          class="cursor-pointer border-0 bg-transparent p-0 font-mono text-[13px] font-normal tracking-[0.04em] text-white hover:font-bold"
           (click)="onNavigate('work')"
         >
           work
@@ -39,7 +46,7 @@
       <div class="pointer-events-auto justify-self-end">
         <button
           type="button"
-          class="cursor-pointer border-0 bg-transparent p-0 font-mono text-[13px] font-medium tracking-[0.04em] text-white hover:font-bold max-md:hidden"
+          class="cursor-pointer border-0 bg-transparent p-0 font-mono text-[13px] font-normal tracking-[0.04em] text-white hover:font-bold max-md:hidden"
           (click)="onNavigate('contact')"
         >
           contact

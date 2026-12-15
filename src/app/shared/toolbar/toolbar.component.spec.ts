@@ -81,4 +81,18 @@ describe('ToolbarComponent', () => {
     expect(component.menuOpen()).toBe(false);
     expect(el.querySelector('#mobile-nav-menu')).toBeNull();
   });
+
+  it('should hide the toolbar when visible is false', async () => {
+    const el = fixture.nativeElement as HTMLElement;
+    const bar = el.querySelector('.fixed.mix-blend-difference') as HTMLElement;
+
+    expect(bar.classList.contains('opacity-100')).toBe(true);
+    expect(bar.classList.contains('invisible')).toBe(false);
+
+    fixture.componentRef.setInput('visible', false);
+    await fixture.whenStable();
+
+    expect(bar.classList.contains('opacity-0')).toBe(true);
+    expect(bar.classList.contains('invisible')).toBe(true);
+  });
 });

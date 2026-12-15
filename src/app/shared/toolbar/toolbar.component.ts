@@ -1,4 +1,4 @@
-import { Component, output, signal } from '@angular/core';
+import { Component, input, output, signal } from '@angular/core';
 import { MatToolbarModule } from '@angular/material/toolbar';
 
 export type NavTarget = 'hero' | 'about' | 'work' | 'contact';
@@ -13,6 +13,7 @@ export type NavTarget = 'hero' | 'about' | 'work' | 'contact';
   },
 })
 export class ToolbarComponent {
+  readonly visible = input(true);
   readonly navigate = output<NavTarget>();
   readonly menuOpen = signal(false);
 

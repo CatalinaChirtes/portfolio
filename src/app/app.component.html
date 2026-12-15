@@ -31,7 +31,7 @@
   <router-outlet />
 </div>
 
-<app-toolbar (navigate)="onNavigate($event)" />
+<app-toolbar [visible]="showToolbar()" (navigate)="onNavigate($event)" />
 
 <app-scroll-to-top
   [progress]="scrollProgress()"
